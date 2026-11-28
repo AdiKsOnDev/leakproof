@@ -7,13 +7,15 @@ interface PageHeroProps {
   illustration?: string
   backLink?: ReactNode
   actions?: ReactNode
+  /** Centred, compact and without a side picture */
+  simple?: boolean
 }
 
-export function PageHero({ title, description, aside, illustration, backLink, actions }: PageHeroProps) {
+export function PageHero({ title, description, aside, illustration, backLink, actions, simple = false }: PageHeroProps) {
   const sideContent = illustration ? <img className="page-hero__illustration" src={illustration} alt="" width="1200" height="900" /> : aside
 
   return (
-    <section className="page-hero">
+    <section className={simple ? 'page-hero page-hero--simple' : 'page-hero'}>
       <div className={`container page-hero__grid ${illustration ? 'page-hero__grid--illustrated' : ''} ${sideContent ? '' : 'page-hero__grid--single'}`}>
         <div className="page-hero__content" data-reveal="left">
           {backLink}

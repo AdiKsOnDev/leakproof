@@ -18,7 +18,7 @@ export const staticPageMetadata: PageMetadataEntry[] = [
   {
     path: '/services',
     title: 'Services | Leakproof',
-    description: 'Website design, development and conversion fixes for small businesses in Dubai.',
+    description: 'Websites planned, designed and built from scratch, with an admin panel, clear documentation and hosting you choose.',
   },
   {
     path: '/about',

@@ -1,15 +1,3 @@
-import type { LucideIcon } from 'lucide-react'
-import type { pageIllustrations } from '../data/illustrations'
-
-export interface Service {
-  slug: string
-  number: string
-  title: string
-  summary: string
-  illustration: keyof typeof pageIllustrations
-  details: string[]
-  icon: LucideIcon
-}
 
 export interface PhotoAsset {
   id?: string
@@ -62,7 +50,12 @@ export interface Project {
   kind?: 'concept'
   featured?: boolean
   website?: string
+  logo?: { src: string; width: number; height: number }
+  /** What the company does, in one line */
+  tagline: string
   service: string
+  services: string[]
+  stack?: string[]
   category: string
   summary: string
   overview?: string

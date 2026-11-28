@@ -1,64 +1,17 @@
-import { pageIllustrations } from '../data/illustrations'
-import { CheckCircle2, Code2, FolderGit2, KeyRound } from 'lucide-react'
-import { ServiceList } from '../components/ServiceList'
-import { CallToAction } from '../components/ui/CallToAction'
-import { PageHero } from '../components/ui/PageHero'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { AftercareSection } from '../components/AftercareSection'
+import { ConventionsSection } from '../components/ConventionsSection'
+import { HostingSection } from '../components/HostingSection'
+import { StackHero } from '../components/StackHero'
+import { TechStackCards } from '../components/stack-scene/TechStackCards'
+import { newWebsiteHeadline } from '../data/siteContent'
 
 export function ServicesPage() {
   return (
     <>
-      <PageHero
-        illustration={pageIllustrations.services}
-        title="Services"
-        description="We build websites from scratch, rebuild existing sites and fix problems that get in the way of bookings and enquiries."
-      />
-
-      <section className="section services-list-section">
-        <div className="container">
-          <ServiceList />
-        </div>
-      </section>
-
-      <section className="section deliverables-section">
-        <div className="container">
-          <div className="deliverables-section__grid">
-            <SectionHeading
-              title="What’s included"
-              text="A new website must work on a phone, load quickly and tell you whether it produces enquiries. We treat those as requirements."
-            />
-            <div className="deliverables-list">
-              {[
-                ['Works on every common screen size', 'We check the site on phones, tablets and desktop screens before launch.'],
-                ['Fast pages', 'We keep page weight down so mobile visitors are not left waiting.'],
-                ['Obvious next steps', 'Each important page points to the right booking, enquiry or quote action.'],
-                ['Local search setup', 'Page structure, titles, metadata and local business details are set up properly.'],
-                ['Tracking that answers useful questions', 'You can see which pages and routes produce bookings or enquiries.'],
-              ].map(([title, text], index) => (
-                <article key={title} data-reveal="right" data-reveal-delay={String(index * 70)}>
-                  <CheckCircle2 size={21} />
-                  <div><h3>{title}</h3><p>{text}</p></div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <article className="ownership-panel" data-reveal="clip">
-            <span className="ownership-panel__number" aria-hidden="true">06</span>
-            <div className="ownership-panel__copy">
-              <h2>Ownership and handover</h2>
-              <p>We hand over the complete source code, repository, deployment access, credentials and documentation. Manage it yourself, keep working with us or give it to another developer.</p>
-            </div>
-            <div className="ownership-panel__handover" aria-label="Items included in the handover">
-              <div><Code2 aria-hidden="true" /><span>Source code</span><strong>Complete</strong></div>
-              <div><FolderGit2 aria-hidden="true" /><span>Repository</span><strong>Transferred</strong></div>
-              <div><KeyRound aria-hidden="true" /><span>Deployment access</span><strong>Yours</strong></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <CallToAction title="Send us the site. We'll tell you where we would start." />
+      <StackHero lines={newWebsiteHeadline} cards={<TechStackCards />} />
+      <AftercareSection />
+      <ConventionsSection />
+      <HostingSection />
     </>
   )
 }

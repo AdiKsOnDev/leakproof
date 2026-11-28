@@ -1,0 +1,20 @@
+// One unit is one design pixel of a scaled drawing (needs --u in scope, see scaled-stage)
+@function u($n) {
+  @return calc(var(--u) * #{$n});
+}
+
+// A drawing laid out at $width x $height units that scales with its container's width
+@mixin scaled-stage($width, $height) {
+  --u: calc(100cqw / #{$width});
+
+  display: grid;
+  place-items: center;
+  aspect-ratio: #{$width} / #{$height};
+  container-type: inline-size;
+
+  > :first-child {
+    position: relative;
+    width: u($width);
+    height: u($height);
+  }
+}

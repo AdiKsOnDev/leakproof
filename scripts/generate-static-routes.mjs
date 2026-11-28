@@ -4,7 +4,6 @@ import { blogPosts } from '../src/data/blogPosts.ts'
 import { staticPageMetadata } from '../src/data/pageMetadata.ts'
 import { projects } from '../src/data/projects.ts'
 import { getProjectMetadata } from '../src/utils/projectMetadata.ts'
-import { services } from '../src/data/siteContent.ts'
 
 const outputDirectory = join(process.cwd(), 'dist')
 const siteUrl = 'https://leakproof.me'
@@ -15,11 +14,6 @@ const socialImageUrl = new URL(manifest['assets/thumbnail.png'].file, `${siteUrl
 const routeMetadata = [
   ...staticPageMetadata,
   ...projects.map(getProjectMetadata),
-  ...services.map((service) => ({
-    path: `/services/${service.slug}`,
-    title: `${service.title} | Leakproof`,
-    description: service.summary,
-  })),
   ...blogPosts.map((post) => ({
     path: `/blog/${post.slug}`,
     title: `${post.title} | Leakproof`,

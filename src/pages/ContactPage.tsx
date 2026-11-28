@@ -1,7 +1,7 @@
 import { contactIllustration } from '../data/illustrations'
 import { Photo } from '../components/ui/Photo'
 import { Mail, MapPin } from 'lucide-react'
-import { LeakCheckForm } from '../components/LeakCheckForm'
+import { ContactForm } from '../components/ContactForm'
 import { ArrowLink } from '../components/ui/ArrowLink'
 
 export function ContactPage() {
@@ -17,10 +17,10 @@ export function ContactPage() {
             <a href="mailto:hello@leakproof.me"><Mail size={19} /> hello@leakproof.me</a>
             <span><MapPin size={19} /> Dubai, UAE</span>
           </div>
-          <ArrowLink to="/services/website-leak-check">What is a leak check?</ArrowLink>
+          <ArrowLink to="/services">See how we build websites</ArrowLink>
         </div>
 
-        <LeakCheckForm />
+        <ContactForm />
         <Photo photo={contactIllustration} sizes="(max-width: 800px) 100vw, 40vw" className="contact-page__photo" />
       </div>
     </section>

@@ -1,8 +1,11 @@
 @use 'tokens' as *;
 
-body.intro-running .site-header {
-  opacity: 0;
-  pointer-events: none;
+body.intro-running {
+  background: $ink;
+
+  .site-header { opacity: 0; pointer-events: none; }
+  main > section:not(.stack-hero),
+  .site-footer { visibility: hidden; }
 }
 
 .site-intro {
@@ -15,32 +18,28 @@ body.intro-running .site-header {
   &[hidden] { display: none; }
 }
 
-.home-hero.home-hero--intro-running {
-  .home-hero__head {
-    z-index: 2;
-    animation: none;
-    translate: none;
-    transform-origin: center;
-    will-change: transform;
-  }
+.stack-hero--intro-running {
+  position: relative;
+  isolation: isolate;
 
-  .home-hero__foot {
-    animation: none;
-    translate: none;
-  }
-
-  .home-hero__scene { z-index: 3; }
-}
-
-.home-hero--intro-preparing {
-  .home-hero__head,
-  .home-hero__foot,
-  .home-hero__scene { visibility: hidden; }
-}
-
-@media (max-width: 800px), (max-width: 1100px) and (orientation: portrait) {
-  .home-hero.home-hero--intro-running .home-hero__head {
+  h1,
+  .stack-hero__actions {
     position: relative;
-    bottom: auto;
+    z-index: 2;
   }
+
+  h1 { transform-origin: center; will-change: transform; }
+  .stack-hero__scene { position: relative; z-index: 3; }
+}
+
+.stack-hero--intro-holding .stack-scene {
+  *,
+  *::before,
+  *::after { animation-play-state: paused; }
+}
+
+.stack-hero--intro-preparing {
+  h1,
+  .stack-hero__actions,
+  .stack-hero__scene { visibility: hidden; }
 }

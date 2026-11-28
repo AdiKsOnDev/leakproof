@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Project, ProjectScreenshot } from '../../types/content'
 
 export function ProjectImage({ screenshot, eager = false, className = '' }: { screenshot: ProjectScreenshot; eager?: boolean; className?: string }) {
@@ -15,12 +15,6 @@ export function ProjectImage({ screenshot, eager = false, className = '' }: { sc
   )
 }
 
-export function ProjectWebsite({ project }: { project: Project }) {
-  if (!project.website || project.kind === 'concept') return null
-
-  return <a className="project-website" href={project.website} target="_blank" rel="noreferrer">Visit the website <ArrowUpRight size={18} aria-hidden="true" /></a>
-}
-
 export function ProjectCaption({ screenshot }: { screenshot: ProjectScreenshot }) {
   return (
     <>
@@ -28,23 +22,6 @@ export function ProjectCaption({ screenshot }: { screenshot: ProjectScreenshot }
       <p>{screenshot.description}</p>
       {screenshot.details && <p>{screenshot.details}</p>}
     </>
-  )
-}
-
-export function ClientFeedback({ project }: { project: Project }) {
-  if (!project.feedback) return null
-
-  const { quote, emphasis } = project.feedback
-  const emphasisIndex = emphasis ? quote.indexOf(emphasis) : -1
-
-  return (
-    <figure className="client-feedback">
-      <blockquote>
-        <span className="client-feedback__mark" aria-hidden="true">“</span>
-        <p>{emphasisIndex < 0 ? quote : <>{quote.slice(0, emphasisIndex)}<strong>{emphasis}</strong>{quote.slice(emphasisIndex + (emphasis?.length ?? 0))}</>}</p>
-      </blockquote>
-      <figcaption>{project.feedback.attribution}</figcaption>
-    </figure>
   )
 }
 

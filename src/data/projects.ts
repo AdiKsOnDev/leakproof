@@ -4,9 +4,13 @@ export const projects: Project[] = [
   {
     slug: 'sentiment-ai',
     name: 'SentimentAI',
+    tagline: 'Conversation intelligence that analyses every customer call.',
     featured: true,
     website: 'https://sentiment-ai.co.uk',
+    logo: { src: '/images/projects/sentiment-ai/logo.svg', width: 3278, height: 488 },
     service: 'Complete website rebuild',
+    services: ['Web design', 'Web development'],
+    stack: ['React', 'Vite'],
     category: 'Conversation intelligence',
     summary: 'A complete website rebuild for a conversation intelligence company.',
     overview: 'SentimentAI analyses customer conversations for businesses. Their business is focused on humanizing interactions, and it was crucial that their website conveys that message adequately. We rebuilt it in a way where it feels warm and welcoming, while containing all information that a potential business partner might need to refer to.',
@@ -18,6 +22,7 @@ export const projects: Project[] = [
         height: 1683,
         title: 'Homepage',
         description: 'A brief product introduction, followed by a link to speak to the founder.',
+        details: 'Behind the headline, a group of people talk in front of a vast city. Every conversation is a doorway to a world of possibilities, and sales teams often miss them. The photograph makes that point before a visitor reads a word, and the headline names what is at stake.',
       },
       {
         src: '/images/projects/sentiment-ai/sectors.webp',
@@ -65,8 +70,10 @@ export const projects: Project[] = [
   {
     slug: 'floria',
     name: 'Floria',
+    tagline: 'A Dubai florist where arrangements are chosen by colour palette.',
     kind: 'concept',
     service: 'Floral shop website',
+    services: ['Web design', 'Web development'],
     category: 'Flowers and gifting',
     summary: 'A floral shop concept where visitors choose an arrangement by palette, then select its size and add a personal note.',
     screenshots: [
@@ -102,8 +109,11 @@ export const projects: Project[] = [
   {
     slug: 'tourismia',
     name: 'Tourismia.AE',
+    tagline: 'Dubai tours and experiences, filtered by place, type and budget.',
     kind: 'concept',
+    logo: { src: '/images/projects/tourismia/logo.png', width: 203, height: 34 },
     service: 'Tour booking website',
+    services: ['Web design', 'Web development'],
     category: 'Travel and experiences',
     summary: 'A Dubai tour concept where visitors filter experiences by place, type and budget, then send an enquiry from the tour itself.',
     screenshots: [

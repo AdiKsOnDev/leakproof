@@ -8,6 +8,7 @@ export function BlogPage() {
   return (
     <>
       <PageHero
+        simple
         title="Blog"
         description="Clear answers about website costs, conversion problems, redesigns and the details that make it easier for customers to act."
       />

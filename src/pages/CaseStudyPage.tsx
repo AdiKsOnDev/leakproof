@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { CallToAction } from '../components/ui/CallToAction'
-import { ClientFeedback, ProjectCaption, ProjectWebsite, TrafficResult } from '../components/work/ProjectEvidence'
+import { CaseHeader } from '../components/work/CaseHeader'
+import { ProjectCaption } from '../components/work/ProjectEvidence'
 import { ProjectGallery } from '../components/work/ProjectGallery'
 import { getProject } from '../data/projects'
 import { NotFoundPage } from './NotFoundPage'
@@ -14,27 +14,13 @@ export function CaseStudyPage() {
 
   return (
     <>
-      <article className={`case-study${project.kind === 'concept' ? ' case-study--concept' : ''}`}>
+      <article className="case-study">
         <div className="container">
+          <CaseHeader project={project} />
           <ProjectGallery
             key={project.slug}
             project={project}
-            introduction={(
-              <>
-                <header className="case-heading">
-                  <Link className="project-back" to="/work"><ArrowLeft size={16} aria-hidden="true" />Our work</Link>
-                  <h1>{project.name}</h1>
-                  {project.kind === 'concept' && <p className="project-kind">Concept</p>}
-                  {project.overview && <p className="case-heading__summary">{project.overview}</p>}
-                  <ProjectWebsite project={project} />
-                </header>
-                {project.kind === 'concept' && <div className="case-concept-note"><ProjectCaption screenshot={project.screenshots[0]} /></div>}
-                {project.traffic && <section className="case-traffic" aria-label="Reported traffic"><TrafficResult project={project} /></section>}
-              </>
-            )}
-            afterLead={project.feedback ? (
-              <section className="case-feedback" aria-label="Client feedback"><ClientFeedback project={project} /></section>
-            ) : undefined}
+            introduction={<div className="case-lead-note"><ProjectCaption screenshot={project.screenshots[0]} /></div>}
           />
         </div>
       </article>
