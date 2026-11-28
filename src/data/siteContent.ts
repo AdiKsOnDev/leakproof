@@ -58,6 +58,10 @@ export const newWebsiteConventions = {
   ],
 }
 
+export const newWebsiteHosting = {
+  title: 'Hosted on platforms built to stay up.',
+}
+
 export const services: Service[] = [
   newWebsite,
   {
