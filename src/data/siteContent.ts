@@ -32,6 +32,8 @@ export const newWebsite: Service = {
   icon: PanelsTopLeft,
 }
 
+export const newWebsiteHeadline = ['You run the business.', 'We build your website.']
+
 export const services: Service[] = [
   newWebsite,
   {

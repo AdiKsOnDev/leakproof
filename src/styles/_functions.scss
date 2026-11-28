@@ -1,0 +1,4 @@
+// One unit is one pixel of a 1200px-wide drawing, scaled with the drawing (needs --u in scope)
+@function u($n) {
+  @return calc(var(--u) * #{$n});
+}

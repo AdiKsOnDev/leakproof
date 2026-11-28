@@ -1,0 +1,710 @@
+@use 'tokens' as *;
+@use 'functions' as *;
+
+$header-height: 88px;
+$light-blue: #82a8ff;
+$heading-grey: #6f6d69;
+$ink-edge: #34302c;
+$ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+// Editor theme built from the site palette: ink ground, cream text, cobalt accents
+$nvim-bg: #1c1c1b;
+$nvim-bg-dim: #181817;
+$nvim-bg-line: #262624;
+$nvim-fg: #e6e1d8;
+$nvim-dim: #b5afa4;
+$nvim-grey: #6c6a65;
+$nvim-guide: #2e2d2b;
+$nvim-stone: #dcc49a;
+$nvim-pale-blue: #c4d2ff;
+
+// Hero
+
+.stack-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: -$header-height;
+  padding: calc(#{$header-height} + clamp(12px, 3svh, 40px)) 0 clamp(24px, 4svh, 52px);
+  overflow: hidden;
+  background: $ink;
+  color: $white;
+
+  h1 {
+    margin-block: 0;
+    font-size: clamp(2.3rem, min(4.8vw, 6.6svh), 4.6rem);
+    line-height: 1;
+    text-align: center;
+  }
+}
+
+.stack-hero__line {
+  display: block;
+
+  &:first-child { color: $heading-grey; }
+}
+
+.stack-hero__scene {
+  width: min(calc(100% - 32px), 1260px);
+  margin: clamp(24px, 5svh, 64px) auto 0;
+}
+
+@media (min-width: 801px) {
+  .stack-hero { height: max(100svh, 640px); }
+
+  .stack-hero__scene {
+    flex: 0 1 calc(min(100vw - 32px, 1260px) * 0.52);
+    min-height: 0;
+
+    .stack-scene {
+      container-type: size;
+      aspect-ratio: auto;
+      height: 100%;
+      --u: min(calc(100cqw / 1200), calc(100cqh / 625));
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .stack-hero {
+    margin-top: -74px;
+    padding: calc(74px + 36px) 0 56px;
+
+    h1 { font-size: clamp(1.9rem, 7.8vw, 3rem); }
+  }
+
+  .stack-hero__scene { width: calc(100% - 12px); margin-top: 40px; }
+}
+
+.stack-scene__link-edge,
+.stack-scene__link-flow { stroke-width: 8; stroke-dasharray: 18 16; }
+.stack-scene__link-edge { stroke: $ink-edge; transform: translate(0, 6px); }
+.stack-scene__link-flow { stroke: $white; }
+
+// Pulse paths use pathLength="100", so the dash is a share of the line
+.stack-scene__link-pulse { stroke: $light-blue; stroke-width: 12; stroke-dasharray: 16 200; stroke-dashoffset: 16; }
+
+.stack-scene__link-ripple {
+  stroke: $light-blue;
+  stroke-width: 4;
+
+  circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+}
+
+// Scene
+
+.stack-scene {
+  --u: calc(100cqw / 1200);
+  --card-face: #{$paper};
+
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1200 / 625;
+  container-type: inline-size;
+}
+
+.stack-scene__stage {
+  position: relative;
+  width: u(1200);
+  height: u(625);
+}
+
+.stack-scene__links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stack-scene__links path {
+  stroke: inherit;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+.stack-scene__badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: u(104);
+  height: u(104);
+  border-radius: 50%;
+  background: $ink;
+  box-shadow: 0 0 0 u(6) $paper;
+
+  svg { width: u(56); height: u(56); }
+
+  &::before {
+    position: absolute;
+    inset: u(-22);
+    border: u(3) dashed rgba($white, 0.5);
+    border-radius: 50%;
+    content: '';
+  }
+
+  &--sass { top: u(72); left: u(28); }
+  &--react { top: u(198); left: u(1068); }
+}
+
+// Neovim
+
+.nvim {
+  position: absolute;
+  top: u(20);
+  left: u(170);
+  display: flex;
+  flex-direction: column;
+  width: u(860);
+  height: u(480);
+  overflow: hidden;
+  border-radius: u(16);
+  background: $nvim-bg;
+  box-shadow: 0 0 0 u(2) $ink-edge, 0 u(14) 0 u(2) $ink-edge;
+  color: $nvim-fg;
+  font-family: $font-mono;
+  font-size: u(14);
+  line-height: u(25);
+  white-space: nowrap;
+
+  // Darkens the code behind the cards so they read first
+  &::after {
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(transparent, rgba($ink, 0.9) 85%);
+    content: '';
+    pointer-events: none;
+  }
+}
+
+.nvim__icon {
+  flex: none;
+  width: u(14);
+  height: u(14);
+}
+
+.nvim__icon--folder,
+.nvim__icon--folder-open {
+  position: relative;
+  height: u(11);
+  border-radius: u(1) u(2) u(2) u(2);
+  background: $nvim-dim;
+
+  &::before {
+    position: absolute;
+    top: u(-3);
+    left: 0;
+    width: u(6);
+    height: u(4);
+    border-radius: u(1) u(1) 0 0;
+    background: inherit;
+    content: '';
+  }
+}
+
+.nvim__icon--file {
+  width: u(11);
+  border-radius: u(2);
+  background: $light-blue;
+}
+
+.nvim__tabs {
+  display: flex;
+  background: $nvim-bg-dim;
+  color: $nvim-grey;
+  font-size: u(12.5);
+}
+
+.nvim__tab {
+  display: flex;
+  align-items: center;
+  gap: u(8);
+  padding: 0 u(18);
+  border-top: u(2) solid transparent;
+
+  &--active {
+    border-top-color: $light-blue;
+    background: $nvim-bg;
+    color: $nvim-fg;
+  }
+}
+
+.nvim__body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: u(214) minmax(0, 1fr);
+  grid-template-rows: u(36) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.nvim__tree {
+  grid-row: 1 / -1;
+  margin: 0;
+  padding: u(10) 0;
+  overflow: hidden;
+  border-right: 1px solid $nvim-bg-line;
+  background: $nvim-bg-dim;
+  font-size: u(13.5);
+  line-height: u(26);
+  list-style: none;
+}
+
+.nvim__entry {
+  display: flex;
+  align-items: center;
+  gap: u(8);
+  padding-left: calc(#{u(14)} + var(--depth) * #{u(16)});
+
+  > .nvim__icon:first-child { margin-left: u(16); }
+
+  &--active {
+    background: $nvim-bg-line;
+    color: $white;
+  }
+}
+
+.nvim__chevron {
+  width: u(7);
+  height: u(7);
+  margin-right: u(1);
+  border-right: u(1.5) solid $nvim-grey;
+  border-bottom: u(1.5) solid $nvim-grey;
+  rotate: -45deg;
+
+  &--folder-open { rotate: 45deg; translate: 0 u(-2); }
+}
+
+.nvim__code {
+  margin: 0;
+  padding: u(10) 0;
+  overflow: hidden;
+  counter-reset: line;
+  list-style: none;
+}
+
+.nvim__line {
+  position: relative;
+  min-height: u(25);
+  padding-left: u(58);
+  counter-increment: line;
+  white-space: pre;
+
+  &::before {
+    position: absolute;
+    left: 0;
+    width: u(40);
+    color: $nvim-grey;
+    text-align: right;
+    content: counter(line);
+  }
+
+  &--current {
+    background: $nvim-bg-line;
+
+    &::before { color: $light-blue; font-weight: 700; }
+
+    &::after {
+      display: inline-block;
+      width: 1ch;
+      height: u(19);
+      background: $nvim-fg;
+      content: '';
+      vertical-align: middle;
+    }
+  }
+}
+
+.nvim__indent {
+  display: inline-block;
+  width: calc(var(--indent) * 1ch);
+  height: u(25);
+  background: linear-gradient(90deg, #{$nvim-guide} 1px, transparent 1px) 0 0 / 2ch 100% repeat-x;
+  vertical-align: top;
+}
+
+.nvim__typed {
+  display: inline-block;
+  width: calc(var(--chars) * 1ch);
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.nvim__k { color: $light-blue; }
+.nvim__s { color: $nvim-stone; }
+.nvim__t { color: $nvim-pale-blue; }
+.nvim__f { color: $white; }
+.nvim__a { color: $nvim-dim; }
+
+.nvim__status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: u(28);
+  background: $nvim-bg-line;
+  color: $nvim-dim;
+  font-size: u(12.5);
+
+  .nvim__icon { width: u(13); height: u(13); }
+}
+
+.nvim__mode,
+.nvim__project {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 u(18) 0 u(12);
+  color: $nvim-bg;
+  font-weight: 700;
+}
+
+.nvim__mode {
+  background: $blue;
+  color: $white;
+  clip-path: polygon(0 0, 100% 0, calc(100% - #{u(8)}) 100%, 0 100%);
+}
+
+.nvim__project { padding-left: u(12); background: $light-blue; }
+
+.nvim__segment {
+  display: flex;
+  align-items: center;
+  gap: u(7);
+  padding: 0 u(12);
+
+  &--push { margin-left: auto; }
+}
+
+// UI cards
+
+.ui-cards {
+  position: absolute;
+  top: u(352);
+  left: u(40);
+  display: flex;
+  align-items: flex-start;
+  gap: u(30);
+}
+
+.ui-card {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: u(8);
+  width: u(200);
+  padding: u(16);
+  border-radius: u(18);
+  background: var(--card-face);
+  color: $ink;
+  font-family: $font-sans;
+  font-size: u(12);
+  line-height: 1.25;
+  transition: translate 220ms $ease-out;
+
+  &:hover { translate: 0 u(-5); }
+}
+
+.ui-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: u(8);
+}
+
+.ui-card__label,
+.ui-card__meta,
+.ui-card__field-label {
+  color: $muted;
+  font-weight: 700;
+}
+
+.ui-card__meta { font-size: u(11.5); font-weight: 400; }
+.ui-card__field-label { margin-bottom: u(-4); font-size: u(10.5); }
+
+.ui-card__title {
+  font-size: u(14);
+  letter-spacing: -0.02em;
+}
+
+.ui-card__bar {
+  display: block;
+  height: u(8);
+  border-radius: 999px;
+  background: #e4dfd5;
+
+  &--short { width: 58%; }
+}
+
+.ui-card__pill {
+  padding: u(3) u(8);
+  border-radius: 999px;
+  background: $soft-blue;
+  color: $blue;
+  font-size: u(11);
+  font-weight: 700;
+}
+
+.ui-card__figure {
+  font-size: u(32);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.ui-card__chart {
+  position: relative;
+  height: u(78);
+  margin: u(4) u(-2) 0;
+
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+}
+
+.ui-card__chart-area { fill: $soft-blue; }
+
+.ui-card__chart-line {
+  fill: none;
+  stroke: $blue;
+  stroke-width: u(3.5);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ui-card__chart-dot {
+  position: absolute;
+  top: calc(10 / 84 * 100% - #{u(6)});
+  right: u(-6);
+  width: u(12);
+  height: u(12);
+  border: u(3) solid var(--card-face);
+  border-radius: 50%;
+  background: $blue;
+}
+
+.ui-card__photo {
+  position: relative;
+  height: u(104);
+  margin-bottom: u(4);
+  overflow: hidden;
+  border-radius: u(11);
+  background: $soft-blue;
+
+  img { width: 100%; height: 100%; object-fit: cover; scale: 1.25; translate: 0 u(6); }
+}
+
+.ui-card__heart {
+  position: absolute;
+  top: u(8);
+  right: u(8);
+  display: grid;
+  place-items: center;
+  width: u(30);
+  height: u(30);
+  border-radius: 50%;
+  background: $white;
+  color: $blue;
+
+  svg { width: u(16); height: u(16); fill: currentColor; }
+}
+
+.ui-card__days {
+  display: flex;
+  gap: u(4);
+
+  span {
+    flex: 1;
+    padding: u(5) 0;
+    border-radius: u(8);
+    background: #efebe4;
+    color: $muted;
+    font-size: u(10.5);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .ui-card__day--on { background: $ink; color: $white; }
+}
+
+.ui-card__slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: u(6);
+
+  span {
+    padding: u(6) 0;
+    border: u(2) solid #ddd8ce;
+    border-radius: u(9);
+    background: $white;
+    font-size: u(11.5);
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.ui-card--form { padding-top: u(30); }
+
+.ui-card__brand {
+  position: absolute;
+  top: u(-22);
+  left: 50%;
+  width: u(44);
+  height: u(44);
+  border-radius: u(12);
+  box-shadow: 0 0 0 u(4) var(--card-face), 0 0 0 u(6) #{rgba($ink, 0.12)};
+  translate: -50% 0;
+}
+
+.ui-card__field {
+  display: flex;
+  align-items: center;
+  height: u(28);
+  padding: 0 u(9);
+  border: u(2) solid #ddd8ce;
+  border-radius: u(9);
+  background: $white;
+
+  &--typing {
+    border-color: $blue;
+
+    span { overflow: hidden; }
+
+    &::after {
+      width: u(1.5);
+      height: u(14);
+      margin-left: 1px;
+      background: $blue;
+      content: '';
+    }
+  }
+}
+
+.ui-card__button {
+  margin-top: u(6);
+  padding: u(8) 0;
+  border-radius: 999px;
+  background: $blue;
+  color: $white;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ui-card__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: u(36);
+  height: u(36);
+  border-radius: 50%;
+  background: $soft-blue;
+  color: $blue;
+  font-size: u(15);
+  font-weight: 700;
+}
+
+.ui-card__who {
+  display: grid;
+  flex: 1;
+  gap: u(6);
+}
+
+.ui-card__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-start;
+  width: u(22);
+  height: u(22);
+  border-radius: 50%;
+  background: $blue;
+  color: $white;
+
+  svg { width: u(13); height: u(13); stroke-width: 3.5; }
+}
+
+.ui-card__stars {
+  display: flex;
+  gap: u(3);
+  margin: u(4) 0 u(2);
+  color: $blue;
+
+  svg { width: u(17); height: u(17); fill: currentColor; }
+}
+
+// Motion
+
+@media (prefers-reduced-motion: no-preference) {
+  // Each badge is pressed, then its pulse runs down the line into the editor; React follows Sass by half a cycle
+  .stack-scene__badge { animation: stack-pop 600ms $ease-out 650ms both, badge-press 4s ease-out 1.2s infinite; }
+  .stack-scene__badge--react { animation-delay: 650ms, 3.2s; }
+  .stack-scene__link-pulse path { animation: link-pulse 4s ease-in-out 1.2s infinite; }
+  .stack-scene__link-ripple circle { animation: link-ripple 4s ease-out 1.2s infinite; }
+
+  .stack-scene__link-pulse path:nth-child(2),
+  .stack-scene__link-ripple circle:nth-child(2) { animation-delay: 3.2s; }
+
+  .nvim { animation: stack-rise 800ms $ease-out 150ms both; }
+  .stack-scene__links { animation: stack-fade 700ms ease 800ms both; }
+
+  .ui-card {
+    animation: stack-rise 700ms $ease-out both;
+
+    @for $index from 1 through 5 {
+      &:nth-child(#{$index}) { animation-delay: #{380 + $index * 80}ms; }
+    }
+  }
+
+  .nvim__typed { animation: nvim-type 5s steps(var(--chars)) infinite; }
+  .nvim__line--current::after { animation: blink 1s steps(1) infinite; }
+
+  .ui-card__chart-dot::after {
+    position: absolute;
+    inset: u(-3);
+    border-radius: 50%;
+    background: $blue;
+    content: '';
+    animation: ping 2.4s ease-out infinite;
+  }
+
+  .ui-card__heart svg { animation: heart 3s ease-in-out infinite; }
+  .ui-card__slots span { animation: slot-pick 3.6s infinite calc(var(--i) * 0.6s - 3.6s); }
+  .ui-card__field--typing span { animation: field-type 4s steps(10) infinite; }
+  .ui-card__field--typing::after { animation: blink 1s steps(1) infinite; }
+  .ui-card__button { animation: press 4s ease-in-out infinite; }
+  .ui-card__stars svg { animation: star 3.2s ease-out infinite calc(var(--i) * 0.12s); }
+}
+
+@keyframes badge-press { 0%, 14%, 100% { scale: 1; } 4% { scale: 0.86; } 9% { scale: 1.07; } }
+@keyframes link-pulse { 0%, 7% { stroke-dashoffset: 16; } 34%, 100% { stroke-dashoffset: -100; } }
+@keyframes link-ripple { 0%, 27% { opacity: 0; scale: 0.4; } 29% { opacity: 1; } 46%, 100% { opacity: 0; scale: 2.6; } }
+@keyframes stack-fade { from { opacity: 0; } }
+@keyframes stack-rise { from { opacity: 0; transform: translateY(#{u(36)}); } }
+@keyframes stack-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes ping { 0% { opacity: 0.45; scale: 1; } 70%, 100% { opacity: 0; scale: 2.6; } }
+@keyframes heart { 0%, 70%, 100% { scale: 1; } 78% { scale: 1.3; } 86% { scale: 0.92; } }
+
+@keyframes nvim-type {
+  0%, 10% { width: 0; }
+  55%, 90% { width: calc(var(--chars) * 1ch); }
+  100% { width: 0; }
+}
+
+@keyframes slot-pick {
+  0%, 15% { border-color: $blue; background: $blue; color: $white; }
+  17%, 100% { border-color: #ddd8ce; background: $white; color: $ink; }
+}
+
+@keyframes field-type {
+  0%, 8% { max-width: 0; }
+  55%, 100% { max-width: u(80); }
+}
+
+@keyframes press {
+  0%, 62%, 74%, 100% { scale: 1; background: $blue; }
+  67% { scale: 0.94; background: $blue-dark; }
+}
+
+@keyframes star {
+  0%, 8% { color: #ddd8ce; scale: 0.8; }
+  16% { color: $blue; scale: 1.15; }
+  24%, 100% { color: $blue; scale: 1; }
+}
