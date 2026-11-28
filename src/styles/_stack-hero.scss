@@ -2,21 +2,7 @@
 @use 'functions' as *;
 
 $header-height: 88px;
-$light-blue: #82a8ff;
 $heading-grey: #6f6d69;
-$ink-edge: #34302c;
-$ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
-
-// Editor theme built from the site palette: ink ground, cream text, cobalt accents
-$nvim-bg: #1c1c1b;
-$nvim-bg-dim: #181817;
-$nvim-bg-line: #262624;
-$nvim-fg: #e6e1d8;
-$nvim-dim: #b5afa4;
-$nvim-grey: #6c6a65;
-$nvim-guide: #2e2d2b;
-$nvim-stone: #dcc49a;
-$nvim-pale-blue: #c4d2ff;
 
 // Hero
 
@@ -76,106 +62,27 @@ $nvim-pale-blue: #c4d2ff;
   .stack-hero__scene { width: calc(100% - 12px); margin-top: 40px; }
 }
 
-.stack-scene__link-edge,
-.stack-scene__link-flow { stroke-width: 8; stroke-dasharray: 18 16; }
-.stack-scene__link-edge { stroke: $ink-edge; transform: translate(0, 6px); }
-.stack-scene__link-flow { stroke: $white; }
-
-// Pulse paths use pathLength="100", so the dash is a share of the line
-.stack-scene__link-pulse { stroke: $light-blue; stroke-width: 12; stroke-dasharray: 16 200; stroke-dashoffset: 16; }
-
-.stack-scene__link-ripple {
-  stroke: $light-blue;
-  stroke-width: 4;
-
-  circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
-}
-
 // Scene
 
 .stack-scene {
-  --u: calc(100cqw / 1200);
+  @include scaled-stage(1200, 625);
+
   --card-face: #{$paper};
-
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1200 / 625;
-  container-type: inline-size;
 }
 
-.stack-scene__stage {
-  position: relative;
-  width: u(1200);
-  height: u(625);
-}
-
-.stack-scene__links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.stack-scene__links path {
-  stroke: inherit;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-
-.stack-scene__badge {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: u(104);
-  height: u(104);
-  border-radius: 50%;
-  background: $ink;
-  box-shadow: 0 0 0 u(6) $paper;
-
-  svg { width: u(56); height: u(56); }
-
-  &::before {
-    position: absolute;
-    inset: u(-22);
-    border: u(3) dashed rgba($white, 0.5);
-    border-radius: 50%;
-    content: '';
-  }
-
-  &--sass { top: u(72); left: u(28); }
-  &--react { top: u(198); left: u(1068); }
-}
+.stack-scene__badge--sass { top: u(72); left: u(28); }
+.stack-scene__badge--react { top: u(198); left: u(1068); }
 
 // Neovim
 
 .nvim {
-  position: absolute;
   top: u(20);
   left: u(170);
-  display: flex;
-  flex-direction: column;
   width: u(860);
   height: u(480);
-  overflow: hidden;
-  border-radius: u(16);
-  background: $nvim-bg;
-  box-shadow: 0 0 0 u(2) $ink-edge, 0 u(14) 0 u(2) $ink-edge;
-  color: $nvim-fg;
   font-family: $font-mono;
   font-size: u(14);
   line-height: u(25);
-  white-space: nowrap;
-
-  // Darkens the code behind the cards so they read first
-  &::after {
-    position: absolute;
-    inset: 50% 0 0;
-    background: linear-gradient(transparent, rgba($ink, 0.9) 85%);
-    content: '';
-    pointer-events: none;
-  }
 }
 
 .nvim__icon {
@@ -189,7 +96,7 @@ $nvim-pale-blue: #c4d2ff;
   position: relative;
   height: u(11);
   border-radius: u(1) u(2) u(2) u(2);
-  background: $nvim-dim;
+  background: $editor-dim;
 
   &::before {
     position: absolute;
@@ -211,8 +118,8 @@ $nvim-pale-blue: #c4d2ff;
 
 .nvim__tabs {
   display: flex;
-  background: $nvim-bg-dim;
-  color: $nvim-grey;
+  background: $editor-bg-dim;
+  color: $editor-grey;
   font-size: u(12.5);
 }
 
@@ -225,8 +132,8 @@ $nvim-pale-blue: #c4d2ff;
 
   &--active {
     border-top-color: $light-blue;
-    background: $nvim-bg;
-    color: $nvim-fg;
+    background: $editor-bg;
+    color: $editor-fg;
   }
 }
 
@@ -243,8 +150,8 @@ $nvim-pale-blue: #c4d2ff;
   margin: 0;
   padding: u(10) 0;
   overflow: hidden;
-  border-right: 1px solid $nvim-bg-line;
-  background: $nvim-bg-dim;
+  border-right: 1px solid $editor-bg-line;
+  background: $editor-bg-dim;
   font-size: u(13.5);
   line-height: u(26);
   list-style: none;
@@ -259,7 +166,7 @@ $nvim-pale-blue: #c4d2ff;
   > .nvim__icon:first-child { margin-left: u(16); }
 
   &--active {
-    background: $nvim-bg-line;
+    background: $editor-bg-line;
     color: $white;
   }
 }
@@ -268,8 +175,8 @@ $nvim-pale-blue: #c4d2ff;
   width: u(7);
   height: u(7);
   margin-right: u(1);
-  border-right: u(1.5) solid $nvim-grey;
-  border-bottom: u(1.5) solid $nvim-grey;
+  border-right: u(1.5) solid $editor-grey;
+  border-bottom: u(1.5) solid $editor-grey;
   rotate: -45deg;
 
   &--folder-open { rotate: 45deg; translate: 0 u(-2); }
@@ -294,13 +201,13 @@ $nvim-pale-blue: #c4d2ff;
     position: absolute;
     left: 0;
     width: u(40);
-    color: $nvim-grey;
+    color: $editor-grey;
     text-align: right;
     content: counter(line);
   }
 
   &--current {
-    background: $nvim-bg-line;
+    background: $editor-bg-line;
 
     &::before { color: $light-blue; font-weight: 700; }
 
@@ -308,7 +215,7 @@ $nvim-pale-blue: #c4d2ff;
       display: inline-block;
       width: 1ch;
       height: u(19);
-      background: $nvim-fg;
+      background: $editor-fg;
       content: '';
       vertical-align: middle;
     }
@@ -319,7 +226,7 @@ $nvim-pale-blue: #c4d2ff;
   display: inline-block;
   width: calc(var(--indent) * 1ch);
   height: u(25);
-  background: linear-gradient(90deg, #{$nvim-guide} 1px, transparent 1px) 0 0 / 2ch 100% repeat-x;
+  background: linear-gradient(90deg, #{$editor-guide} 1px, transparent 1px) 0 0 / 2ch 100% repeat-x;
   vertical-align: top;
 }
 
@@ -331,18 +238,18 @@ $nvim-pale-blue: #c4d2ff;
 }
 
 .nvim__k { color: $light-blue; }
-.nvim__s { color: $nvim-stone; }
-.nvim__t { color: $nvim-pale-blue; }
+.nvim__s { color: $editor-stone; }
+.nvim__t { color: $editor-pale-blue; }
 .nvim__f { color: $white; }
-.nvim__a { color: $nvim-dim; }
+.nvim__a { color: $editor-dim; }
 
 .nvim__status {
   display: flex;
   flex: none;
   align-items: center;
   height: u(28);
-  background: $nvim-bg-line;
-  color: $nvim-dim;
+  background: $editor-bg-line;
+  color: $editor-dim;
   font-size: u(12.5);
 
   .nvim__icon { width: u(13); height: u(13); }
@@ -354,7 +261,7 @@ $nvim-pale-blue: #c4d2ff;
   align-items: center;
   height: 100%;
   padding: 0 u(18) 0 u(12);
-  color: $nvim-bg;
+  color: $editor-bg;
   font-weight: 700;
 }
 
@@ -632,20 +539,10 @@ $nvim-pale-blue: #c4d2ff;
 // Motion
 
 @media (prefers-reduced-motion: no-preference) {
-  // Each badge is pressed, then its pulse runs down the line into the editor; React follows Sass by half a cycle
-  .stack-scene__badge { animation: stack-pop 600ms $ease-out 650ms both, badge-press 4s ease-out 1.2s infinite; }
-  .stack-scene__badge--react { animation-delay: 650ms, 3.2s; }
-  .stack-scene__link-pulse path { animation: link-pulse 4s ease-in-out 1.2s infinite; }
-  .stack-scene__link-ripple circle { animation: link-ripple 4s ease-out 1.2s infinite; }
-
-  .stack-scene__link-pulse path:nth-child(2),
-  .stack-scene__link-ripple circle:nth-child(2) { animation-delay: 3.2s; }
-
-  .nvim { animation: stack-rise 800ms $ease-out 150ms both; }
-  .stack-scene__links { animation: stack-fade 700ms ease 800ms both; }
+  .nvim { animation: scene-rise 800ms $ease-out 150ms both; }
 
   .ui-card {
-    animation: stack-rise 700ms $ease-out both;
+    animation: scene-rise 700ms $ease-out both;
 
     @for $index from 1 through 5 {
       &:nth-child(#{$index}) { animation-delay: #{380 + $index * 80}ms; }
@@ -672,13 +569,6 @@ $nvim-pale-blue: #c4d2ff;
   .ui-card__stars svg { animation: star 3.2s ease-out infinite calc(var(--i) * 0.12s); }
 }
 
-@keyframes badge-press { 0%, 14%, 100% { scale: 1; } 4% { scale: 0.86; } 9% { scale: 1.07; } }
-@keyframes link-pulse { 0%, 7% { stroke-dashoffset: 16; } 34%, 100% { stroke-dashoffset: -100; } }
-@keyframes link-ripple { 0%, 27% { opacity: 0; scale: 0.4; } 29% { opacity: 1; } 46%, 100% { opacity: 0; scale: 2.6; } }
-@keyframes stack-fade { from { opacity: 0; } }
-@keyframes stack-rise { from { opacity: 0; transform: translateY(#{u(36)}); } }
-@keyframes stack-pop { from { opacity: 0; transform: scale(0.6); } }
-@keyframes blink { 50% { opacity: 0; } }
 @keyframes ping { 0% { opacity: 0.45; scale: 1; } 70%, 100% { opacity: 0; scale: 2.6; } }
 @keyframes heart { 0%, 70%, 100% { scale: 1; } 78% { scale: 1.3; } 86% { scale: 0.92; } }
 
@@ -696,11 +586,6 @@ $nvim-pale-blue: #c4d2ff;
 @keyframes field-type {
   0%, 8% { max-width: 0; }
   55%, 100% { max-width: u(80); }
-}
-
-@keyframes press {
-  0%, 62%, 74%, 100% { scale: 1; background: $blue; }
-  67% { scale: 0.94; background: $blue-dark; }
 }
 
 @keyframes star {

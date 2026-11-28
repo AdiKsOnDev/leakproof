@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { GitBranch } from 'lucide-react'
 import { editorCode, editorStatus, editorTabs, editorTree, typedLineIndex, type TreeIcon } from '../../data/stackScene'
 import { tokenizeMarkedLine, tokensLength, type CodeToken } from '../../utils/codeTokens'
-import { ReactLogo, SassLogo } from './TechLogos'
+import { ReactLogo, SassLogo } from '../scene/TechLogos'
 
 function FileIcon({ icon }: { icon: TreeIcon }) {
   if (icon === 'react') return <ReactLogo className="nvim__icon" />
@@ -31,7 +31,7 @@ function CodeLine({ line, typed }: { line: string; typed: boolean }) {
 
 export function NeovimWindow() {
   return (
-    <div className="nvim">
+    <div className="ui-window nvim">
       <div className="nvim__body">
         <ul className="nvim__tree">
           {editorTree.map(({ name, depth, icon, active }) => (
