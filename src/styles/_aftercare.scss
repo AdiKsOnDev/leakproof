@@ -77,8 +77,8 @@
   }
 }
 
-.care-scene__docs { top: u(392); left: u(20); width: u(310); }
-.care-scene__plan { top: u(388); left: u(440); width: u(340); }
+.care-scene__docs { top: u(0); left: u(0); width: u(290); }
+.care-scene__plan { top: u(440); left: u(460); width: u(340); }
 
 .care-scene__doc-section {
   display: grid;
@@ -116,9 +116,9 @@
 // Admin panel
 
 .studio {
-  top: u(40);
-  left: u(40);
-  width: u(720);
+  top: u(110);
+  left: u(50);
+  width: u(690);
   height: u(430);
   font-family: $font-sans;
   font-size: u(13);
