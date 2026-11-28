@@ -50,6 +50,7 @@ export interface Project {
   kind?: 'concept'
   featured?: boolean
   website?: string
+  logo?: { src: string; width: number; height: number }
   service: string
   category: string
   summary: string

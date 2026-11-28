@@ -1,12 +1,21 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ArrowLink } from '../components/ui/ArrowLink'
 import { CallToAction } from '../components/ui/CallToAction'
 import { PageHero } from '../components/ui/PageHero'
-import { ProjectImage, TrafficResult } from '../components/work/ProjectEvidence'
+import { ProjectImage } from '../components/work/ProjectEvidence'
 import { pageIllustrations } from '../data/illustrations'
 import { projects } from '../data/projects'
+import type { Project } from '../types/content'
+
+function ProjectLogo({ project }: { project: Project }) {
+  if (!project.logo) return <span className="work-entry__wordmark">{project.name}</span>
+
+  return <img className="work-entry__logo" src={project.logo.src} alt={project.name} width={project.logo.width} height={project.logo.height} />
+}
 
 export function WorkPage() {
+  const orderedProjects = [...projects].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)))
+
   return (
     <>
       <PageHero
@@ -14,32 +23,23 @@ export function WorkPage() {
         title="Our work"
         description="Websites we’ve built, with a closer look at the choices behind them."
       />
-      <section className="container section work-grid" aria-label="Projects">
-        {[...projects].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured))).map((project, index) => {
+      <section className="container work-list" aria-label="Projects">
+        {orderedProjects.map((project, index) => {
           const isConcept = project.kind === 'concept'
+          const path = `/work/${project.slug}`
 
           return (
-            <article className={`work-project${project.featured ? ' work-project--featured' : ''}`} key={project.slug}>
-              <Link className="work-project__image" to={`/work/${project.slug}`} aria-label={`View ${project.name}${isConcept ? ' design notes' : ' case study'}`}>
+            <article className="work-entry" key={project.slug}>
+              <div className="work-entry__copy">
+                <h2><ProjectLogo project={project} /></h2>
+                <p className="work-entry__line">{project.service}{isConcept && <span className="work-entry__tag">Concept</span>}</p>
+                <hr />
+                <p className="work-entry__excerpt">{project.overview ?? project.summary}</p>
+                <ArrowLink to={path}>{isConcept ? 'View design notes' : 'Read the case study'}</ArrowLink>
+              </div>
+              <Link className="work-entry__shot" to={path} tabIndex={-1} aria-hidden="true">
                 <ProjectImage screenshot={project.screenshots[0]} eager={index === 0} />
               </Link>
-              <div className="work-project__copy">
-                <p>{isConcept ? 'Concept' : project.category}</p>
-                <h2><Link to={`/work/${project.slug}`}>{project.name}</Link></h2>
-                <p>{project.summary}</p>
-                <Link className="project-text-link" to={`/work/${project.slug}`}>{isConcept ? 'View design notes' : 'Read the case study'} <ArrowUpRight size={17} aria-hidden="true" /></Link>
-              </div>
-              {project.featured && (project.feedback?.emphasis || project.traffic) && (
-                <div className="work-project__proof">
-                  {project.feedback?.emphasis && (
-                    <figure>
-                      <blockquote><p>“{project.feedback.emphasis}”</p></blockquote>
-                      <figcaption>{project.feedback.attribution}</figcaption>
-                    </figure>
-                  )}
-                  {project.traffic && <TrafficResult project={project} />}
-                </div>
-              )}
             </article>
           )
         })}
