@@ -15,8 +15,10 @@
 
 .services-teaser__copy {
   h2 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; }
-  p { max-width: 38ch; margin: 0 0 32px; color: rgba($white, 0.68); font-size: clamp(1rem, 1.45vw, 1.2rem); }
+  p { max-width: 38ch; margin: 0 0 28px; color: rgba($white, 0.68); font-size: clamp(1rem, 1.45vw, 1.2rem); }
 }
+
+.services-teaser .arrow-link { border-color: currentColor; }
 
 .services-teaser__stack {
   display: grid;
