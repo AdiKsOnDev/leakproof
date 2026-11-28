@@ -1,4 +1,4 @@
-import { LeakCheckButton } from './LeakCheckButton'
+import { ContactButton } from './ContactButton'
 
 interface CallToActionProps {
   centered?: boolean
@@ -22,7 +22,7 @@ export function CallToAction({
           </div>
           <div className="cta-panel__action">
             <p>{text}</p>
-            <LeakCheckButton to={to} light />
+            <ContactButton to={to} light />
           </div>
         </div>
       </div>

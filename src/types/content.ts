@@ -1,15 +1,3 @@
-import type { LucideIcon } from 'lucide-react'
-import type { pageIllustrations } from '../data/illustrations'
-
-export interface Service {
-  slug: string
-  number: string
-  title: string
-  summary: string
-  illustration: keyof typeof pageIllustrations
-  details: string[]
-  icon: LucideIcon
-}
 
 export interface PhotoAsset {
   id?: string

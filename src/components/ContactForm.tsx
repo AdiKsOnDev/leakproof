@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { FormEvent, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-export function LeakCheckForm({ emailOnly = false }: { emailOnly?: boolean }) {
+export function ContactForm({ emailOnly = false }: { emailOnly?: boolean }) {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submissionError, setSubmissionError] = useState('')
@@ -46,7 +46,7 @@ export function LeakCheckForm({ emailOnly = false }: { emailOnly?: boolean }) {
         </div>
       ) : (
         <form action="https://formspree.io/f/xqpkpzbq" method="POST" onSubmit={handleSubmit}>
-          <input type="hidden" name="_subject" value="New website leak check request" />
+          <input type="hidden" name="_subject" value="New website enquiry" />
           <label className="form-honeypot" aria-hidden="true">
             Leave this field empty
             <input name="_gotcha" type="text" tabIndex={-1} autoComplete="off" />
@@ -85,7 +85,7 @@ export function LeakCheckForm({ emailOnly = false }: { emailOnly?: boolean }) {
           )}
           {submissionError && <p className="form-error" role="alert">{submissionError}</p>}
           <button className="button form-submit" type="submit" disabled={submitting}>
-            {submitting ? 'Sending request...' : 'Request a leak check'} {!submitting && <ArrowRight size={18} />}
+            {submitting ? 'Sending request...' : 'Send enquiry'} {!submitting && <ArrowRight size={18} />}
           </button>
           <small>No mailing list or automated audit. You will get a reply about your website.</small>
         </form>

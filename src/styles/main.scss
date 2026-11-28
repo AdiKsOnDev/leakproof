@@ -5,10 +5,6 @@
 @use 'components';
 @use 'pages';
 @use 'process';
-@use 'search-preview';
-@use 'leak-check';
-@use 'rebuild';
-@use 'improvements';
 @use 'blog';
 @use 'responsive';
 @use 'editorial';
@@ -19,3 +15,4 @@
 @use 'aftercare';
 @use 'conventions';
 @use 'hosting';
+@use 'services-teaser';
