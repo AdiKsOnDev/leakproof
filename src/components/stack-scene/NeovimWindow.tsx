@@ -1,17 +1,13 @@
 import type { CSSProperties } from 'react'
 import { GitBranch } from 'lucide-react'
 import { editorCode, editorStatus, editorTabs, editorTree, typedLineIndex, type TreeIcon } from '../../data/stackScene'
-import { tokenizeMarkedLine, tokensLength, type CodeToken } from '../../utils/codeTokens'
-import { ReactLogo, SassLogo } from '../scene/TechLogos'
+import { tokenizeMarkedLine, tokensLength } from '../../utils/codeTokens'
+import { BrandLogo } from '../scene/BrandLogo'
+import { CodeTokens } from '../scene/CodeTokens'
 
 function FileIcon({ icon }: { icon: TreeIcon }) {
-  if (icon === 'react') return <ReactLogo className="nvim__icon" />
-  if (icon === 'sass') return <SassLogo className="nvim__icon" />
+  if (icon === 'react' || icon === 'sass') return <BrandLogo name={icon} className="nvim__icon" />
   return <span className={`nvim__icon nvim__icon--${icon}`} />
-}
-
-function Tokens({ tokens }: { tokens: CodeToken[] }) {
-  return tokens.map(({ kind, text }, index) => <span className={kind && `nvim__${kind}`} key={index}>{text}</span>)
 }
 
 function CodeLine({ line, typed }: { line: string; typed: boolean }) {
@@ -23,8 +19,8 @@ function CodeLine({ line, typed }: { line: string; typed: boolean }) {
     <li className={typed ? 'nvim__line nvim__line--current' : 'nvim__line'}>
       {indent > 0 && <span className="nvim__indent" style={{ '--indent': indent } as CSSProperties} />}
       {typed
-        ? <span className="nvim__typed" style={{ '--chars': tokensLength(tokens) } as CSSProperties}><Tokens tokens={tokens} /></span>
-        : <Tokens tokens={tokens} />}
+        ? <span className="nvim__typed" style={{ '--chars': tokensLength(tokens) } as CSSProperties}><CodeTokens tokens={tokens} block="nvim" /></span>
+        : <CodeTokens tokens={tokens} block="nvim" />}
     </li>
   )
 }
@@ -55,7 +51,7 @@ export function NeovimWindow() {
 
       <div className="nvim__status">
         <span className="nvim__mode">{editorStatus.mode}</span>
-        <span className="nvim__segment"><ReactLogo className="nvim__icon" />{editorStatus.file}</span>
+        <span className="nvim__segment"><BrandLogo name="react" className="nvim__icon" />{editorStatus.file}</span>
         <span className="nvim__segment"><GitBranch className="nvim__icon" />{editorStatus.branch}</span>
         <span className="nvim__segment nvim__segment--push">LSP ~ {editorStatus.lsp}</span>
         <span className="nvim__project">{editorStatus.project}</span>

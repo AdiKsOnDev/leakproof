@@ -1,9 +1,7 @@
-import type { CSSProperties } from 'react'
 import { Check, Heart, Star } from 'lucide-react'
 import brandMark from '../../../assets/favicon.svg'
 import { bookingSlots } from '../../data/stackScene'
-
-const indexStyle = (index: number) => ({ '--i': index }) as CSSProperties
+import { indexStyle } from '../../utils/cssVars'
 
 function ChartCard() {
   return (

@@ -1,4 +1,5 @@
 import { AftercareSection } from '../components/AftercareSection'
+import { ConventionsSection } from '../components/ConventionsSection'
 import { NewWebsiteHero } from '../components/NewWebsiteHero'
 
 export function NewWebsitePage() {
@@ -6,6 +7,7 @@ export function NewWebsitePage() {
     <>
       <NewWebsiteHero />
       <AftercareSection />
+      <ConventionsSection />
     </>
   )
 }

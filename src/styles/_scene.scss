@@ -58,6 +58,30 @@
   }
 }
 
+.ui-card__head {
+  display: flex;
+  gap: u(10);
+  align-items: center;
+  margin-bottom: u(6);
+
+  > span:last-child { display: grid; gap: u(2); }
+}
+
+.ui-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: u(36);
+  height: u(36);
+  overflow: hidden;
+  border-radius: u(10);
+  background: $soft-blue;
+  color: $blue;
+
+  svg { width: u(18); height: u(18); }
+  img { width: 100%; height: 100%; }
+}
+
 .ui-window {
   position: absolute;
   display: flex;
@@ -65,7 +89,7 @@
   overflow: hidden;
   border-radius: u(16);
   background: $editor-bg;
-  box-shadow: 0 0 0 u(2) $ink-edge, 0 u(14) 0 u(2) $ink-edge;
+  box-shadow: 0 0 0 u(2) $ink-edge;
   color: $editor-fg;
   white-space: nowrap;
 

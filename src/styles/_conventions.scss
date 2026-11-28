@@ -1,0 +1,215 @@
+@use 'tokens' as *;
+@use 'functions' as *;
+
+.conventions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: clamp(56px, 6vw, 80px);
+  overflow: hidden;
+  background: $ink;
+  color: $white;
+}
+
+.conventions__head {
+  text-align: center;
+
+  h2 { max-width: 22ch; margin: 0 auto 20px; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; }
+  p { max-width: 40rem; margin: 0 auto; color: rgba($white, 0.68); font-size: clamp(1rem, 1.45vw, 1.2rem); }
+}
+
+.conventions__scene {
+  width: min(calc(100% - 32px), 1200px, calc((100svh - 370px) * 2));
+  margin: clamp(24px, 4svh, 48px) auto 0;
+}
+
+@media (max-width: 800px) {
+  .conventions { min-height: 0; }
+  .conventions__scene { width: calc(100% - 12px); }
+}
+
+// Scene
+
+.conventions-scene {
+  @include scaled-stage(1200, 600);
+
+  --card-face: #{$paper};
+
+  .ui-card { position: absolute; width: u(250); }
+}
+
+.conventions-scene__lint { top: u(50); left: u(40); }
+.conventions-scene__code { top: u(262); left: u(40); }
+.conventions-scene__ci { top: u(40); left: u(910); }
+.conventions-scene__changelog { top: u(296); left: u(910); }
+.conventions-scene__bundle { top: u(366); left: u(400); width: u(400) !important; }
+
+.conventions-scene__result {
+  display: flex;
+  gap: u(12);
+  align-items: center;
+
+  strong { display: block; font-size: u(17); letter-spacing: -0.02em; }
+}
+
+.conventions-scene__tick,
+.conventions-scene__step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: $blue;
+  color: $white;
+}
+
+.conventions-scene__tick {
+  width: u(34);
+  height: u(34);
+
+  svg { width: u(18); height: u(18); stroke-width: 3.5; }
+}
+
+.conventions-scene__snippet {
+  margin: 0;
+  padding: u(10) u(12);
+  border-radius: u(10);
+  background: #f1eee8;
+  font-family: $font-mono;
+  font-size: u(11.5);
+  line-height: 1.75;
+  list-style: none;
+
+  li { white-space: pre; }
+}
+
+.conventions-scene__k { color: $blue; font-weight: 700; }
+.conventions-scene__f { color: $blue-dark; }
+.conventions-scene__c { color: $muted; }
+
+.conventions-scene__steps {
+  display: grid;
+  gap: u(9);
+  margin: 0;
+  padding: 0;
+  font-size: u(13);
+  font-weight: 700;
+  list-style: none;
+
+  li { display: flex; gap: u(10); align-items: center; }
+}
+
+.conventions-scene__step {
+  width: u(22);
+  height: u(22);
+
+  svg { width: u(13); height: u(13); stroke-width: 3.5; }
+}
+
+.conventions-scene__release,
+.conventions-scene__group {
+  font-family: $font-mono;
+  font-weight: 700;
+}
+
+.conventions-scene__release { font-size: u(12); }
+.conventions-scene__group { margin-top: u(2); color: $blue; font-size: u(11); }
+
+.conventions-scene__bundle .ui-card__row { align-items: flex-start; }
+
+.conventions-scene__files {
+  display: grid;
+  gap: u(8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: u(76) minmax(0, 1fr) u(44);
+    gap: u(10);
+    align-items: center;
+    font-family: $font-mono;
+    font-size: u(11.5);
+  }
+
+  li span:last-child { color: $muted; text-align: right; }
+}
+
+.conventions-scene__meter {
+  height: u(8);
+  overflow: hidden;
+  border-radius: 999px;
+  background: $soft-blue;
+
+  span { display: block; height: 100%; border-radius: inherit; background: $blue; }
+}
+
+// Terminal
+
+.term {
+  top: u(30);
+  left: u(320);
+  width: u(560);
+  height: u(360);
+  font-family: $font-mono;
+  font-size: u(12.5);
+  line-height: u(24);
+
+  &::after { inset: 78% 0 0; }
+}
+
+.term__bar {
+  display: flex;
+  flex: none;
+  gap: u(10);
+  align-items: center;
+  height: u(40);
+  padding: 0 u(16);
+  border-bottom: 1px solid $editor-bg-line;
+  background: $editor-bg-dim;
+  color: $editor-grey;
+  font-size: u(12);
+}
+
+.term__logo { width: u(16); height: u(16); }
+
+.term__lines {
+  margin: 0;
+  padding: u(14) u(18);
+  list-style: none;
+
+  li { white-space: pre; }
+}
+
+.term__branch { color: $editor-pale-blue; }
+.term__sign { color: $light-blue; }
+.term__muted { color: $editor-grey; }
+.term__type { color: $light-blue; font-weight: 700; }
+.term__scope { color: $editor-stone; }
+
+.term__current::after {
+  display: inline-block;
+  width: 1ch;
+  height: u(17);
+  margin-left: 1ch;
+  background: $editor-fg;
+  content: '';
+  vertical-align: middle;
+}
+
+// Motion
+
+@media (prefers-reduced-motion: no-preference) {
+  .term__current::after { animation: blink 1s steps(1) infinite; }
+
+  // CI runs once the push pulse reaches the card
+  .conventions-scene__step { animation: ci-step 4s ease-out infinite calc(4.3s + var(--i) * 0.3s); }
+}
+
+@keyframes ci-step {
+  0% { background: $line; scale: 0.8; }
+  6% { background: $blue; scale: 1.15; }
+  12%, 85% { background: $blue; scale: 1; }
+  95%, 100% { background: $line; scale: 0.8; }
+}

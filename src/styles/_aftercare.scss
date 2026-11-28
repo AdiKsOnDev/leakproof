@@ -80,32 +80,6 @@
 .care-scene__docs { top: u(392); left: u(20); width: u(310); }
 .care-scene__plan { top: u(388); left: u(440); width: u(340); }
 
-.care-scene__card-head {
-  display: flex;
-  gap: u(10);
-  align-items: center;
-  margin-bottom: u(6);
-
-  > span:last-child { display: grid; gap: u(2); }
-}
-
-.care-scene__icon,
-.care-scene__brand {
-  flex: none;
-  width: u(36);
-  height: u(36);
-  border-radius: u(10);
-}
-
-.care-scene__icon {
-  display: grid;
-  place-items: center;
-  background: $soft-blue;
-  color: $blue;
-
-  svg { width: u(18); height: u(18); }
-}
-
 .care-scene__doc-section {
   display: grid;
   gap: u(6);
@@ -136,7 +110,7 @@
     border-top: u(1.5) solid $line;
   }
 
-  .care-scene__icon { width: u(32); height: u(32); border-radius: u(9); }
+  .ui-card__icon { width: u(32); height: u(32); border-radius: u(9); }
 }
 
 // Admin panel

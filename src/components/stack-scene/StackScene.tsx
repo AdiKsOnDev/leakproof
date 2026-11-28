@@ -1,5 +1,5 @@
 import { PulseLinks } from '../scene/PulseLinks'
-import { ReactLogo, SassLogo } from '../scene/TechLogos'
+import { BrandLogo } from '../scene/BrandLogo'
 import { ComponentCards } from './ComponentCards'
 import { NeovimWindow } from './NeovimWindow'
 
@@ -14,8 +14,8 @@ export function StackScene() {
     <div className="stack-scene" aria-hidden="true">
       <div>
         <PulseLinks viewBox="0 0 1200 625" paths={linkPaths} ends={linkEnds} />
-        <span className="tech-badge stack-scene__badge--sass"><SassLogo /></span>
-        <span className="tech-badge tech-badge--second stack-scene__badge--react"><ReactLogo /></span>
+        <span className="tech-badge stack-scene__badge--sass"><BrandLogo name="sass" /></span>
+        <span className="tech-badge tech-badge--second stack-scene__badge--react"><BrandLogo name="react" /></span>
         <NeovimWindow />
         <ComponentCards />
       </div>

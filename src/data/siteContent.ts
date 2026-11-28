@@ -45,6 +45,19 @@ export const newWebsiteAftercare = {
   ],
 }
 
+export const newWebsiteConventions = {
+  title: 'Code the next developer will thank you for.',
+  intro: 'We follow the conventions experienced teams rely on, so your codebase stays clean, predictable and easy to hand over.',
+  practices: [
+    'Code formatted and checked with ESLint',
+    'Conventional Commits and branch names',
+    'Automated checks and deploys with GitHub Actions',
+    'A changelog in the Keep a Changelog format',
+    'A lightweight bundle',
+    'A readable codebase',
+  ],
+}
+
 export const services: Service[] = [
   newWebsite,
   {
