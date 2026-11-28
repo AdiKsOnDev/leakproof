@@ -41,9 +41,29 @@ export const newWebsiteHosting = {
 export const processIntro = 'Five steps from the first call to a site that keeps running.'
 
 export const processSteps = [
-  { title: 'Talk it through', text: 'Tell us about your business, your customers and what your site needs to do.' },
-  { title: 'Compare mockups', text: 'We send you a few designs. You tell us what you like and what you’d change.' },
-  { title: 'Refine the design', text: 'Together we revise the layout and copy until you’re ready to sign off.' },
-  { title: 'Go live', text: 'We build the approved site and launch it on your infrastructure. You keep control of hosting and access.' },
-  { title: 'Keep it running', text: 'After launch, we maintain the site, apply updates and fix issues.' },
+  {
+    title: 'Talk it through',
+    text: 'We start with your business, your customers and what the site has to do for them.',
+    detail: 'You leave with a clear plan: the pages you need and what each one should get people to do.',
+  },
+  {
+    title: 'Compare mockups',
+    text: 'We design a few different directions for your site.',
+    detail: 'You compare them side by side and pick the one that feels most like your business.',
+  },
+  {
+    title: 'Refine the design',
+    text: 'We revise the layout and copy with you until you are happy to sign off.',
+    detail: 'Nothing is built until you have approved how every page looks and reads.',
+  },
+  {
+    title: 'Go live',
+    text: 'We build the approved design and launch it on hosting you own.',
+    detail: 'You keep every login, so the site, the domain and the code stay yours.',
+  },
+  {
+    title: 'Keep it running',
+    text: 'We stay on for updates, fixes and new pages whenever you need them.',
+    detail: 'Or take the documentation and run it yourself. Either way, the site keeps working.',
+  },
 ]
