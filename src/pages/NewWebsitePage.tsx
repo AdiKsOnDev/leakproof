@@ -1,12 +1,14 @@
 import { AftercareSection } from '../components/AftercareSection'
 import { ConventionsSection } from '../components/ConventionsSection'
 import { HostingSection } from '../components/HostingSection'
-import { NewWebsiteHero } from '../components/NewWebsiteHero'
+import { StackHero } from '../components/StackHero'
+import { ComponentCards } from '../components/stack-scene/ComponentCards'
+import { newWebsiteHeadline } from '../data/siteContent'
 
 export function NewWebsitePage() {
   return (
     <>
-      <NewWebsiteHero />
+      <StackHero lines={newWebsiteHeadline} cards={<ComponentCards />} />
       <AftercareSection />
       <ConventionsSection />
       <HostingSection />

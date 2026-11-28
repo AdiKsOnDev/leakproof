@@ -1,16 +1,16 @@
 const easing = 'cubic-bezier(0.16, 1, 0.3, 1)'
 
 export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComplete: () => void) {
-  const head = hero.querySelector<HTMLElement>('.home-hero__head')
-  const scene = hero.querySelector<HTMLImageElement>('.home-hero__scene')
-  const foot = hero.querySelector<HTMLElement>('.home-hero__foot')
+  const head = hero.querySelector<HTMLElement>('h1')
+  const scene = hero.querySelector<HTMLElement>('.stack-hero__scene')
+  const foot = hero.querySelector<HTMLElement>('.stack-hero__actions')
   const header = document.querySelector<HTMLElement>('.site-header')
-  const characters = Array.from(hero.querySelectorAll<HTMLElement>('.home-hero__character'))
+  const characters = Array.from(hero.querySelectorAll<HTMLElement>('.stack-hero__character'))
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
   const animations: Animation[] = []
   const timers: number[] = []
   const overflow = document.body.style.overflow
-  const lockedElements = Array.from(document.querySelectorAll<HTMLElement>('.site-header, .site-footer, main > section:not(.home-hero), .home-hero__foot'))
+  const lockedElements = Array.from(document.querySelectorAll<HTMLElement>('.site-header, .site-footer, main > section:not(.stack-hero), .stack-hero__actions'))
   const inertStates = lockedElements.map((element) => element.inert)
   let stopped = false
 
@@ -19,7 +19,7 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
     timers.forEach(window.clearTimeout)
     animations.forEach((animation) => animation.cancel())
     characters.forEach((character) => character.style.removeProperty('visibility'))
-    hero.classList.remove('home-hero--intro-running', 'home-hero--intro-preparing')
+    hero.classList.remove('stack-hero--intro-running', 'stack-hero--intro-preparing', 'stack-hero--intro-holding')
     document.body.classList.remove('intro-running')
     document.body.style.overflow = overflow
     lockedElements.forEach((element, index) => { element.inert = inertStates[index] })
@@ -62,7 +62,7 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
     return { finish, cancel: release }
   }
 
-  hero.classList.add('home-hero--intro-running', 'home-hero--intro-preparing')
+  hero.classList.add('stack-hero--intro-running', 'stack-hero--intro-preparing', 'stack-hero--intro-holding')
   document.body.classList.add('intro-running')
   document.body.style.overflow = 'hidden'
   lockedElements.forEach((element) => { element.inert = true })
@@ -91,11 +91,8 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
       { transform: 'translate3d(0, 0, 0) scale(1)' },
     ], { delay: revealAt, duration: revealDuration })
 
-    const sceneTransform = getComputedStyle(scene).transform
-    animate(scene, [
-      { opacity: 0, transform: `${sceneTransform} translateY(9%) scale(1.18)` },
-      { opacity: 1, transform: sceneTransform },
-    ], { delay: revealAt, duration: revealDuration })
+    // The scene's own entrance (editor, badges, then cards one by one) starts as the heading lifts off
+    timers.push(window.setTimeout(() => hero.classList.remove('stack-hero--intro-holding'), revealAt + 300))
     animate(backdrop, [{ opacity: 1 }, { opacity: 0 }], {
       delay: revealAt, duration: 180,
     })
@@ -104,13 +101,13 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
       delay: duration - 540, duration: 540,
     })
     animate(header, [{ opacity: 0 }, { opacity: 1 }], { delay: duration - 420, duration: 420 })
-    hero.classList.remove('home-hero--intro-preparing')
+    hero.classList.remove('stack-hero--intro-preparing')
     timers.push(window.setTimeout(finish, duration + 40))
   }
 
   // Wait briefly for the display font so the flight lands on the final text geometry.
   Promise.race([
-    Promise.all([document.fonts.ready, scene.decode().catch(() => {})]),
+    document.fonts.ready,
     new Promise<void>((resolve) => { timers.push(window.setTimeout(resolve, 400)) }),
   ]).then(play).catch(finish)
   timers.push(window.setTimeout(finish, 4500))

@@ -4,6 +4,7 @@ import { editorCode, editorStatus, editorTabs, editorTree, typedLineIndex, type 
 import { tokenizeMarkedLine, tokensLength } from '../../utils/codeTokens'
 import { BrandLogo } from '../scene/BrandLogo'
 import { CodeTokens } from '../scene/CodeTokens'
+import { SitePreview } from './SitePreview'
 
 function FileIcon({ icon }: { icon: TreeIcon }) {
   if (icon === 'react' || icon === 'sass') return <BrandLogo name={icon} className="nvim__icon" />
@@ -25,18 +26,25 @@ function CodeLine({ line, typed }: { line: string; typed: boolean }) {
   )
 }
 
-export function NeovimWindow() {
+function FileTree() {
   return (
-    <div className="ui-window nvim">
+    <ul className="nvim__tree">
+      {editorTree.map(({ name, depth, icon, active }) => (
+        <li className={active ? 'nvim__entry nvim__entry--active' : 'nvim__entry'} style={{ '--depth': depth } as CSSProperties} key={name}>
+          {icon.startsWith('folder') && <span className={`nvim__chevron nvim__chevron--${icon}`} />}
+          <FileIcon icon={icon} />{name}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** `preview` swaps the file tree for a live preview of the page beside the code */
+export function NeovimWindow({ preview = false }: { preview?: boolean }) {
+  return (
+    <div className={preview ? 'ui-window nvim nvim--split' : 'ui-window nvim'}>
       <div className="nvim__body">
-        <ul className="nvim__tree">
-          {editorTree.map(({ name, depth, icon, active }) => (
-            <li className={active ? 'nvim__entry nvim__entry--active' : 'nvim__entry'} style={{ '--depth': depth } as CSSProperties} key={name}>
-              {icon.startsWith('folder') && <span className={`nvim__chevron nvim__chevron--${icon}`} />}
-              <FileIcon icon={icon} />{name}
-            </li>
-          ))}
-        </ul>
+        {preview ? <SitePreview /> : <FileTree />}
         <div className="nvim__tabs">
           {editorTabs.map((tab, index) => (
             <span className={index === 0 ? 'nvim__tab nvim__tab--active' : 'nvim__tab'} key={tab}>

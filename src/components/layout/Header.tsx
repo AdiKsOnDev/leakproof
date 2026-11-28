@@ -132,7 +132,6 @@ export function Header() {
 
   const headerClassName = [
     'site-header',
-    pathname === '/' ? 'site-header--home' : '',
     isScrolled ? 'site-header--scrolled' : '',
     menuOpen ? 'site-header--menu-open' : '',
   ].filter(Boolean).join(' ')

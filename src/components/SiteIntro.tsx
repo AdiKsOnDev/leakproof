@@ -7,7 +7,7 @@ export function SiteIntro() {
 
   useLayoutEffect(() => {
     const root = rootRef.current
-    const hero = root?.closest<HTMLElement>('.home-hero')
+    const hero = root?.closest<HTMLElement>('.stack-hero')
     if (!root || !hero) return
 
     setRunning(true)
