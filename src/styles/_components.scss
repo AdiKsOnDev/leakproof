@@ -165,9 +165,9 @@
   color: $soft-blue;
 }
 
-.service-row .arrow-link:hover { color: $white; }
+.service-row:is(:hover, :focus-visible) .arrow-link { color: $white; }
 
-.service-row .arrow-link:focus-visible {
+.service-row:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
