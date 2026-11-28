@@ -51,7 +51,11 @@ export interface Project {
   featured?: boolean
   website?: string
   logo?: { src: string; width: number; height: number }
+  /** What the company does, in one line */
+  tagline: string
   service: string
+  services: string[]
+  stack?: string[]
   category: string
   summary: string
   overview?: string

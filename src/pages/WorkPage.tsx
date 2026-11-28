@@ -3,15 +3,8 @@ import { ArrowLink } from '../components/ui/ArrowLink'
 import { CallToAction } from '../components/ui/CallToAction'
 import { PageHero } from '../components/ui/PageHero'
 import { ProjectImage } from '../components/work/ProjectEvidence'
-import { pageIllustrations } from '../data/illustrations'
+import { ProjectLogo } from '../components/work/ProjectLogo'
 import { projects } from '../data/projects'
-import type { Project } from '../types/content'
-
-function ProjectLogo({ project }: { project: Project }) {
-  if (!project.logo) return <span className="work-entry__wordmark">{project.name}</span>
-
-  return <img className="work-entry__logo" src={project.logo.src} alt={project.name} width={project.logo.width} height={project.logo.height} />
-}
 
 export function WorkPage() {
   const orderedProjects = [...projects].sort((first, second) => Number(Boolean(second.featured)) - Number(Boolean(first.featured)))
@@ -19,7 +12,7 @@ export function WorkPage() {
   return (
     <>
       <PageHero
-        illustration={pageIllustrations.work}
+        simple
         title="Our work"
         description="Websites we’ve built, with a closer look at the choices behind them."
       />
@@ -31,8 +24,8 @@ export function WorkPage() {
           return (
             <article className="work-entry" key={project.slug}>
               <div className="work-entry__copy">
-                <h2><ProjectLogo project={project} /></h2>
-                <p className="work-entry__line">{project.service}{isConcept && <span className="work-entry__tag">Concept</span>}</p>
+                <h2><ProjectLogo project={project} className="work-entry__logo" /></h2>
+                <p className="work-entry__line">{project.tagline}{isConcept && <span className="work-entry__tag">Concept</span>}</p>
                 <hr />
                 <p className="work-entry__excerpt">{project.overview ?? project.summary}</p>
                 <ArrowLink to={path}>{isConcept ? 'View design notes' : 'Read the case study'}</ArrowLink>

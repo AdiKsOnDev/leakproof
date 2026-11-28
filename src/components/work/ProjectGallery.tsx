@@ -1,12 +1,11 @@
 import { ArrowLeft, ArrowRight, Maximize2, X } from 'lucide-react'
-import { Fragment, useRef, useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type { Project } from '../../types/content'
 import { ProjectCaption, ProjectImage } from './ProjectEvidence'
 
-export function ProjectGallery({ project, introduction, afterLead }: {
+export function ProjectGallery({ project, introduction }: {
   project: Project
   introduction: ReactNode
-  afterLead?: ReactNode
 }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -18,16 +17,13 @@ export function ProjectGallery({ project, introduction, afterLead }: {
       <div className="project-gallery">
         <div className="project-gallery__introduction">{introduction}</div>
         {project.screenshots.map((screenshot, index) => (
-          <Fragment key={screenshot.src}>
-            <figure className={`project-gallery__figure${index === 0 ? ' project-gallery__lead' : ''}`}>
-              <button className="project-gallery__image" type="button" aria-label={`Enlarge ${screenshot.title}`} onClick={() => { setActiveIndex(index); dialogRef.current?.showModal() }}>
-                <ProjectImage screenshot={screenshot} eager={index === 0} />
-                <span className="project-gallery__enlarge"><Maximize2 size={18} aria-hidden="true" /></span>
-              </button>
-              <figcaption><ProjectCaption screenshot={screenshot} /></figcaption>
-            </figure>
-            {index === 0 && afterLead && <div className="project-gallery__response">{afterLead}</div>}
-          </Fragment>
+          <figure key={screenshot.src} className={`project-gallery__figure${index === 0 ? ' project-gallery__lead' : ''}`}>
+            <button className="project-gallery__image" type="button" aria-label={`Enlarge ${screenshot.title}`} onClick={() => { setActiveIndex(index); dialogRef.current?.showModal() }}>
+              <ProjectImage screenshot={screenshot} eager={index === 0} />
+              <span className="project-gallery__enlarge"><Maximize2 size={18} aria-hidden="true" /></span>
+            </button>
+            <figcaption><ProjectCaption screenshot={screenshot} /></figcaption>
+          </figure>
         ))}
       </div>
       <dialog className="project-viewer" ref={dialogRef} aria-label={`${project.name} website screenshots`} onKeyDown={(event) => {

@@ -4,7 +4,6 @@ const illustrationPath = (name: string) => `/images/illustrations/${name}.webp`
 
 export const pageIllustrations = {
   about: illustrationPath('about'),
-  work: illustrationPath('work'),
 }
 
 export const contactIllustration: PhotoAsset = {
