@@ -26,7 +26,7 @@ export function ProjectGallery({ project, introduction }: {
           </figure>
         ))}
       </div>
-      <dialog className="project-viewer" ref={dialogRef} aria-label={`${project.name} website screenshots`} onKeyDown={(event) => {
+      <dialog data-lenis-prevent className="project-viewer" ref={dialogRef} aria-label={`${project.name} website screenshots`} onKeyDown={(event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
         event.preventDefault()
         changeScreenshot(event.key === 'ArrowRight' ? 1 : -1)

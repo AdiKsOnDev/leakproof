@@ -1,3 +1,5 @@
+import { lockScroll } from './smoothScroll'
+
 const easing = 'cubic-bezier(0.16, 1, 0.3, 1)'
 
 export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComplete: () => void) {
@@ -9,7 +11,7 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
   const animations: Animation[] = []
   const timers: number[] = []
-  const overflow = document.body.style.overflow
+  let unlockScroll = () => {}
   const lockedElements = Array.from(document.querySelectorAll<HTMLElement>('.site-header, .site-footer, main > section:not(.stack-hero), .stack-hero__actions'))
   const inertStates = lockedElements.map((element) => element.inert)
   let stopped = false
@@ -21,7 +23,7 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
     characters.forEach((character) => character.style.removeProperty('visibility'))
     hero.classList.remove('stack-hero--intro-running', 'stack-hero--intro-preparing', 'stack-hero--intro-holding')
     document.body.classList.remove('intro-running')
-    document.body.style.overflow = overflow
+    unlockScroll()
     lockedElements.forEach((element, index) => { element.inert = inertStates[index] })
     backdrop.hidden = true
     window.removeEventListener('resize', finish)
@@ -64,7 +66,7 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
 
   hero.classList.add('stack-hero--intro-running', 'stack-hero--intro-preparing', 'stack-hero--intro-holding')
   document.body.classList.add('intro-running')
-  document.body.style.overflow = 'hidden'
+  unlockScroll = lockScroll()
   lockedElements.forEach((element) => { element.inert = true })
   window.addEventListener('resize', finish)
   window.addEventListener('keydown', onKeyDown)
