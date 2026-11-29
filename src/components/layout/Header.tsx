@@ -2,6 +2,7 @@ import { BookOpen, BriefcaseBusiness, Menu, PanelsTopLeft, Users, X } from 'luci
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../../../assets/logo.svg'
+import { lockScroll } from '../../utils/smoothScroll'
 
 const navigation = [
   { label: 'Services', path: '/services', icon: PanelsTopLeft },
@@ -34,8 +35,7 @@ export function Header() {
     if (!menuOpen) {
       return
     }
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const unlockScroll = lockScroll()
     const dismissOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setMenuOpen(false)
@@ -48,7 +48,7 @@ export function Header() {
     document.addEventListener('keydown', dismissOnEscape)
     desktop.addEventListener('change', closeOnDesktop)
     return () => {
-      document.body.style.overflow = previousOverflow
+      unlockScroll()
       document.removeEventListener('keydown', dismissOnEscape)
       desktop.removeEventListener('change', closeOnDesktop)
     }
@@ -79,7 +79,7 @@ export function Header() {
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
-        <nav id="site-navigation" className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`} aria-label="Main navigation">
+        <nav data-lenis-prevent id="site-navigation" className={`site-nav ${menuOpen ? 'site-nav--open' : ''}`} aria-label="Main navigation">
           <div className="site-nav__links site-nav__links--desktop">
             {navigation.map((item) => (
               <NavLink

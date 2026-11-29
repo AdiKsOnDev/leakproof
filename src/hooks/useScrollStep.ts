@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react'
+import { scrollToY } from '../utils/smoothScroll'
 
 const pageTop = (element: HTMLElement) => element.getBoundingClientRect().top + window.scrollY
 
@@ -38,7 +39,7 @@ export function useScrollStep(sectionRef: RefObject<HTMLElement>, count: number)
     const section = sectionRef.current
     if (!section) return
     const travel = section.offsetHeight - window.innerHeight
-    window.scrollTo({ top: pageTop(section) + travel * ((step + 0.5) / count), behavior: 'smooth' })
+    scrollToY(pageTop(section) + travel * ((step + 0.5) / count))
   }, [sectionRef, count])
 
   return { active, goTo }
