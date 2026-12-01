@@ -2,6 +2,7 @@ export interface PageMetadataEntry {
   path: string
   title: string
   description: string
+  structuredData?: Record<string, unknown>
 }
 
 export const staticPageMetadata: PageMetadataEntry[] = [
@@ -12,8 +13,17 @@ export const staticPageMetadata: PageMetadataEntry[] = [
   },
   {
     path: '/',
-    title: 'Home | Leakproof',
+    title: 'Web design and development in Dubai | Leakproof',
     description: 'Leakproof fixes the website problems that cost Dubai businesses bookings, enquiries and orders.',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Leakproof',
+      url: 'https://leakproof.me/',
+      email: 'hello@leakproof.me',
+      description: 'Web design and development for small businesses in Dubai.',
+      address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
+    },
   },
   {
     path: '/services',

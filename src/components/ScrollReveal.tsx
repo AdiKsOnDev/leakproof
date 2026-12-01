@@ -1,10 +1,12 @@
-import { useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { afterHeroIntro } from '../utils/heroIntro'
+import { prefersReducedMotion } from '../utils/motion'
+import { useIsomorphicLayoutEffect } from '../hooks/useIsomorphicLayoutEffect'
 
 export function ScrollReveal() {
   const { pathname } = useLocation()
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const cleanupTimers: number[] = []
     let observer: IntersectionObserver | undefined
     let cancelled = false
@@ -17,9 +19,7 @@ export function ScrollReveal() {
       }
 
       const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-      if (reducedMotion) {
+      if (prefersReducedMotion()) {
         elements.forEach((element) => {
           element.removeAttribute('data-reveal')
           element.removeAttribute('data-reveal-delay')
@@ -63,17 +63,11 @@ export function ScrollReveal() {
       })
     }
 
-    const intro = document.querySelector<HTMLElement>('.site-intro')
-
-    if (intro && !intro.hidden) {
-      window.addEventListener('site-intro-complete', startReveals, { once: true })
-    } else {
-      startReveals()
-    }
+    const stopWaiting = afterHeroIntro(startReveals)
 
     return () => {
       cancelled = true
-      window.removeEventListener('site-intro-complete', startReveals)
+      stopWaiting()
       observer?.disconnect()
       cleanupTimers.forEach((timer) => window.clearTimeout(timer))
     }

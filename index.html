@@ -9,7 +9,21 @@
       content="Leakproof fixes the website problems that cost Dubai businesses bookings, enquiries and orders."
     />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <title>Home | Leakproof</title>
+    <title>Web design and development in Dubai | Leakproof</title>
+    <script>
+      // Prerendered pages hide what reveals on scroll, and the home hero stays covered until its
+      // entrance takes over; if the script has not started after 4s, everything shows
+      var root = document.documentElement
+      root.classList.add('reveal-ready')
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('frames-pending')
+        if (location.pathname === '/') root.classList.add('intro-pending')
+        setTimeout(function () {
+          root.classList.remove('intro-pending')
+          if (!root.classList.contains('frames-ready')) root.classList.remove('frames-pending')
+        }, 4000)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

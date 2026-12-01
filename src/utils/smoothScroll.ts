@@ -1,16 +1,35 @@
+import { gsap } from 'gsap'
 import Lenis from 'lenis'
+import { prefersReducedMotion } from './motion'
 
 let lenis: Lenis | null = null
+const listeners = new Set<(y: number) => void>()
+const publish = () => listeners.forEach((listener) => listener(window.scrollY))
 
-/** Eases wheel and trackpad scrolling for the whole page. Touch keeps native scrolling; reduced motion turns it off. */
+/**
+ * Eases wheel and trackpad scrolling on GSAP's ticker, so scrolling and every animation share
+ * one clock. Touch keeps native scrolling; reduced motion turns Lenis off.
+ */
 export function startSmoothScroll() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: true })
+  if (prefersReducedMotion()) {
+    window.addEventListener('scroll', publish, { passive: true })
+    return
+  }
+  lenis = new Lenis({ autoRaf: false, lerp: 0.09, anchors: true })
+  lenis.on('scroll', publish)
+  gsap.ticker.add((time) => lenis?.raf(time * 1000))
+  gsap.ticker.lagSmoothing(0)
+}
+
+/** Calls `listener` with the scroll position on every scroll frame; returns the unsubscribe */
+export function onScroll(listener: (y: number) => void) {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
 }
 
 export function scrollToY(top: number, immediate = false) {
   if (lenis) {
-    lenis.scrollTo(top, { immediate })
+    lenis.scrollTo(top, { immediate, force: immediate })
     return
   }
   window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })

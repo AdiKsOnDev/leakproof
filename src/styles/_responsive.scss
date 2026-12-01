@@ -7,11 +7,6 @@
     gap: 55px;
   }
 
-  .site-footer__top {
-    grid-template-columns: 1.5fr repeat(2, 1fr);
-    gap: 35px;
-  }
-
   .blog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -134,10 +129,6 @@
     min-height: 44px;
     padding: 14px 3px;
     border-bottom: 1px solid $line;
-  }
-
-  .site-nav__link::after {
-    display: none;
   }
 
   .page-hero__grid,
@@ -340,12 +331,13 @@
   }
 
   .site-footer__top {
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
   }
 
-  .site-footer__brand {
-    grid-column: 1 / -1;
-  }
+  .site-footer__pitch { grid-column: 1 / -1; }
+
+  .site-footer__column:nth-child(n) { grid-column: auto; }
 }
 
 @keyframes mobile-directory-open {
@@ -582,14 +574,6 @@
 
   .radio-group span {
     text-align: center;
-  }
-
-  .site-footer__top {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .site-footer__column:last-child {
-    grid-column: 1 / -1;
   }
 
   .site-footer__bottom {

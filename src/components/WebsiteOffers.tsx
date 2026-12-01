@@ -58,9 +58,9 @@ const offers = [
 
 export function WebsiteOffers() {
   return (
-    <ul className="container website-offers" role="list" aria-label="What we can deliver for your website">
+    <ul className="website-offers" role="list" aria-label="What we can deliver for your website">
       {offers.map(({ title, art }) => (
-        <li key={title}>
+        <li key={title} data-frame-unit>
           <svg className="offer-mark" viewBox="0 0 96 72" aria-hidden="true" focusable="false">{art}</svg>
           <p>{title}</p>
         </li>

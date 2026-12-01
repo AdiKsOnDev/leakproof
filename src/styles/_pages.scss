@@ -11,11 +11,15 @@
   --craft-paper: #{$paper};
   display: grid;
   align-content: center;
-  row-gap: clamp(48px, 6vw, 80px);
   align-items: center;
   min-height: 100svh;
   padding-block: clamp(72px, 10vw, 140px);
   background: var(--craft-paper);
+}
+
+.craft-statement__content {
+  display: grid;
+  row-gap: clamp(48px, 6vw, 80px);
 }
 
 .craft-statement__layout {

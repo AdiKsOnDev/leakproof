@@ -16,7 +16,7 @@ export function CallToAction({
   return (
     <section className="cta-section">
       <div className="container">
-        <div className={`cta-panel ${centered ? 'cta-panel--centered' : ''}`} data-reveal="fade">
+        <div className={`cta-panel ${centered ? 'cta-panel--centered' : ''}`} data-frame-reveal>
           <div>
             <h2>{title}</h2>
           </div>
