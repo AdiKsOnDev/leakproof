@@ -1,31 +1,57 @@
+import { gsap } from 'gsap'
+import { holdSelection, reserveSelection } from '../motion/selection'
 import { lockScroll } from './smoothScroll'
+import { ease, prefersReducedMotion, reducedMotionQuery } from './motion'
 
-const easing = 'cubic-bezier(0.16, 1, 0.3, 1)'
+let running = false
+/** True while the opening intro owns the screen */
+export const heroIntroRunning = () => running
 
-export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComplete: () => void) {
-  const head = hero.querySelector<HTMLElement>('h1')
-  const scene = hero.querySelector<HTMLElement>('.stack-hero__scene')
-  const foot = hero.querySelector<HTMLElement>('.stack-hero__actions')
-  const header = document.querySelector<HTMLElement>('.site-header')
+/** Calls `callback` once the opening intro has finished, or at once if none is running; returns a cancel */
+export function afterHeroIntro(callback: () => void) {
+  if (!running) {
+    callback()
+    return () => {}
+  }
+  window.addEventListener('site-intro-complete', callback, { once: true })
+  return () => window.removeEventListener('site-intro-complete', callback)
+}
+
+/** Hands the mark to the hero's button, where it stays */
+export function holdHeroAction(hero: HTMLElement) {
+  const action = hero.querySelector<HTMLElement>('.stack-hero__actions .button')
+  if (action) holdSelection(action)
+}
+
+/**
+ * The mark opens around the heading as it types, then travels to the button while the scene
+ * and the header come in. Escape, a resize or leaving the tab skips to the end.
+ */
+export function playHeroIntro(hero: HTMLElement, onComplete: () => void) {
+  const heading = hero.querySelector<HTMLElement>('h1')
   const characters = Array.from(hero.querySelectorAll<HTMLElement>('.stack-hero__character'))
-  const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const animations: Animation[] = []
-  const timers: number[] = []
-  let unlockScroll = () => {}
+  const entering = Array.from(hero.querySelectorAll<HTMLElement>('.stack-hero__lede, .stack-hero__actions'))
+  const header = document.querySelector<HTMLElement>('.site-header')
   const lockedElements = Array.from(document.querySelectorAll<HTMLElement>('.site-header, .site-footer, main > section:not(.stack-hero), .stack-hero__actions'))
   const inertStates = lockedElements.map((element) => element.inert)
+  const preference = window.matchMedia(reducedMotionQuery)
+  let timeline: gsap.core.Timeline | null = null
+  let fontWait = 0
+  let unlockScroll = () => {}
   let stopped = false
 
-  const release = () => {
+  function release() {
     stopped = true
-    timers.forEach(window.clearTimeout)
-    animations.forEach((animation) => animation.cancel())
-    characters.forEach((character) => character.style.removeProperty('visibility'))
-    hero.classList.remove('stack-hero--intro-running', 'stack-hero--intro-preparing', 'stack-hero--intro-holding')
+    running = false
+    window.clearTimeout(fontWait)
+    timeline?.progress(1).kill()
+    gsap.set([...characters, ...entering, header], { clearProps: 'opacity,visibility,transform' })
+    hero.classList.remove('stack-hero--intro-preparing', 'stack-hero--intro-holding')
+    document.documentElement.classList.remove('intro-pending')
     document.body.classList.remove('intro-running')
     unlockScroll()
     lockedElements.forEach((element, index) => { element.inert = inertStates[index] })
-    backdrop.hidden = true
+    holdHeroAction(hero)
     window.removeEventListener('resize', finish)
     window.removeEventListener('keydown', onKeyDown)
     preference.removeEventListener('change', finish)
@@ -47,24 +73,13 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
     if (document.hidden) finish()
   }
 
-  const animate = (element: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
-    const animation = element.animate(frames, { fill: 'both', easing, ...options })
-    animations.push(animation)
-    return animation
-  }
-
-  if (!head || !scene || !foot || !header || window.scrollY > 10 || document.hidden || !characters.length || !head.animate) {
+  if (!heading || !header || !characters.length || window.scrollY > 10 || document.hidden || prefersReducedMotion()) {
     finish()
-    return { finish, cancel: release }
+    return { cancel: release }
   }
 
-  if (preference.matches) {
-    animate(backdrop, [{ opacity: 1 }, { opacity: 0 }], { duration: 160 })
-    timers.push(window.setTimeout(finish, 160))
-    return { finish, cancel: release }
-  }
-
-  hero.classList.add('stack-hero--intro-running', 'stack-hero--intro-preparing', 'stack-hero--intro-holding')
+  running = true
+  hero.classList.add('stack-hero--intro-preparing', 'stack-hero--intro-holding')
   document.body.classList.add('intro-running')
   unlockScroll = lockScroll()
   lockedElements.forEach((element) => { element.inert = true })
@@ -73,46 +88,35 @@ export function playHeroIntro(hero: HTMLElement, backdrop: HTMLElement, onComple
   preference.addEventListener('change', finish)
   document.addEventListener('visibilitychange', onVisibilityChange)
 
+  const textAt = 1.05
+  reserveSelection()
+
   const play = () => {
     if (stopped) return
-    const duration = 3000
-    const revealAt = 1740
-    const revealDuration = duration - revealAt
-    const bounds = head.getBoundingClientRect()
-    const centerOffset = window.innerHeight / 2 - bounds.top - bounds.height / 2
-    const scale = window.innerWidth <= 800 ? 1 : 1.08
-    const startTransform = `translate3d(0, ${centerOffset}px, 0) scale(${scale})`
-
-    characters.forEach((character, index) => {
-      character.style.visibility = 'hidden'
-      timers.push(window.setTimeout(() => character.style.removeProperty('visibility'), 100 + index * 39 + (index >= 15 ? 130 : 0)))
-    })
-
-    animate(head, [
-      { transform: startTransform },
-      { transform: 'translate3d(0, 0, 0) scale(1)' },
-    ], { delay: revealAt, duration: revealDuration })
-
-    // The scene's own entrance (editor, badges, then cards one by one) starts as the heading lifts off
-    timers.push(window.setTimeout(() => hero.classList.remove('stack-hero--intro-holding'), revealAt + 300))
-    animate(backdrop, [{ opacity: 1 }, { opacity: 0 }], {
-      delay: revealAt, duration: 180,
-    })
-
-    animate(foot, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], {
-      delay: duration - 540, duration: 540,
-    })
-    animate(header, [{ opacity: 0 }, { opacity: 1 }], { delay: duration - 420, duration: 420 })
+    gsap.set(characters, { visibility: 'hidden' })
+    gsap.set(entering, { autoAlpha: 0, y: 18 })
+    gsap.set(header, { autoAlpha: 0 })
     hero.classList.remove('stack-hero--intro-preparing')
-    timers.push(window.setTimeout(finish, duration + 40))
+    document.documentElement.classList.remove('intro-pending')
+    holdSelection(heading, { size: window.innerWidth < 800 ? 54 : 92, openDuration: 0.6 })
+
+    timeline = gsap.timeline({ onComplete: finish })
+    timeline
+      .to(characters, { visibility: 'visible', duration: 0.01, stagger: 0.02 }, 0.45)
+      .call(() => hero.classList.remove('stack-hero--intro-holding'), [], textAt)
+      .to(entering, { autoAlpha: 1, y: 0, duration: 0.7, ease: ease.out, stagger: 0.07 }, textAt + 0.05)
+      .call(() => {
+        holdHeroAction(hero)
+        unlockScroll()
+        unlockScroll = () => {}
+      }, [], textAt + 0.25)
+      .to(header, { autoAlpha: 1, duration: 0.5 }, textAt + 0.5)
   }
 
-  // Wait briefly for the display font so the flight lands on the final text geometry.
-  Promise.race([
-    document.fonts.ready,
-    new Promise<void>((resolve) => { timers.push(window.setTimeout(resolve, 400)) }),
-  ]).then(play).catch(finish)
-  timers.push(window.setTimeout(finish, 4500))
+  // Wait briefly for the display font so the heading does not reflow while it types
+  Promise.race([document.fonts.ready, new Promise<void>((resolve) => { fontWait = window.setTimeout(resolve, 400) })])
+    .then(play)
+    .catch(finish)
 
-  return { finish, cancel: () => { if (!stopped) release() } }
+  return { cancel: () => { if (!stopped) release() } }
 }

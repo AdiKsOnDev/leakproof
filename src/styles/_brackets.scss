@@ -1,0 +1,132 @@
+@use 'tokens' as *;
+
+// The logo's brackets as the site's motion language: link hovers, the travelling mark, the
+// section reveal and the curtain
+
+@mixin brackets($inset: -0.5em, $stroke: max(1.5px, 0.11em)) {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    width: 0.3em;
+    height: 1.2em;
+    border: $stroke solid currentColor;
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease, translate 420ms $ease-snap;
+  }
+
+  &::before { left: $inset; border-right: 0; translate: -0.45em -50%; }
+  &::after { right: $inset; border-left: 0; translate: 0.45em -50%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after { transition: none; }
+  }
+}
+
+@mixin brackets-on {
+  &::before,
+  &::after { opacity: 1; translate: 0 -50%; }
+}
+
+.bracket-link {
+  @include brackets;
+
+  &[aria-current='page'],
+  &:focus-visible { @include brackets-on; }
+
+  @media (hover: hover) {
+    &:hover { @include brackets-on; }
+  }
+}
+
+// The travelling mark, drawn in viewport coordinates by src/motion/selection.ts; it takes the
+// text colour and --mark-dot of the band beneath it
+.selection {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: color 250ms ease;
+
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-linejoin: round;
+  }
+
+  circle { fill: var(--mark-dot, #{$blue}); }
+}
+
+// Frame reveal (src/motion/frameReveal.ts): blocks wait hidden until the mark opens around them
+.frames-pending [data-frame-reveal]:not(.is-framed) { opacity: 0; }
+
+[data-frame-reveal] { position: relative; }
+
+// Room for ascenders and descenders inside each masked line while it rises; the split element
+// stacks the masks as flex items so their negative margins add up and the block keeps its height
+.is-splitting { display: flex; flex-direction: column; }
+
+.frame-line-mask {
+  margin-block: -0.12em -0.18em;
+  padding-block: 0.12em 0.18em;
+}
+
+// Band colours for the mark's dot, focus rings and the light button's hover fill
+.stack-hero,
+.recent-work,
+.services-teaser,
+.site-shell:has(.stack-hero) > .site-header:not(.site-header--scrolled):not(.site-header--menu-open) {
+  --mark-dot: #{$light-blue};
+  --focus-ring: #{$light-blue};
+}
+
+.cta-section {
+  --mark-dot: #{$white};
+  --light-button-hover: #{$ink};
+}
+
+// Page transition: two ink halves close around the mark
+.curtain {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.curtain__half {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: $ink;
+
+  &--right { inset: 0 0 0 50%; }
+}
+
+.curtain__mark {
+  position: relative;
+  width: clamp(52px, 6vw, 84px);
+  visibility: hidden;
+
+  path {
+    fill: none;
+    stroke: $white;
+    stroke-width: 70;
+    stroke-linecap: square;
+    stroke-linejoin: round;
+  }
+
+  circle { fill: $light-blue; }
+}

@@ -36,17 +36,19 @@ function BezierStudy() {
 export function CraftStatement() {
   return (
     <section className="craft-statement" aria-labelledby="craft-heading">
-      <div className="container craft-statement__layout" data-reveal="fade">
-        <div className="craft-statement__copy">
-          <h2 id="craft-heading">Building a website is an <span>art.</span></h2>
-          <p>You can hand the build to AI, or spend your time finding the right freelancers and managing their work.</p>
-          <p className="craft-statement__ending">Or work with Leakproof and see the difference.</p>
+      <div className="container craft-statement__content" data-frame-reveal>
+        <div className="craft-statement__layout">
+          <div className="craft-statement__copy">
+            <h2 id="craft-heading">Building a website is an <span>art.</span></h2>
+            <p>You can hand the build to AI, or spend your time finding the right freelancers and managing their work.</p>
+            <p className="craft-statement__ending">Or work with Leakproof and see the difference.</p>
+          </div>
+          <div className="craft-statement__visual" data-frame-unit>
+            <BezierStudy />
+          </div>
         </div>
-        <div className="craft-statement__visual">
-          <BezierStudy />
-        </div>
+        <WebsiteOffers />
       </div>
-      <WebsiteOffers />
     </section>
   )
 }

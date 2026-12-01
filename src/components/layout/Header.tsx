@@ -2,7 +2,7 @@ import { BookOpen, BriefcaseBusiness, Menu, PanelsTopLeft, Users, X } from 'luci
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import logo from '../../../assets/logo.svg'
-import { lockScroll } from '../../utils/smoothScroll'
+import { lockScroll, onScroll } from '../../utils/smoothScroll'
 
 const navigation = [
   { label: 'Services', path: '/services', icon: PanelsTopLeft },
@@ -14,17 +14,24 @@ const navigation = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isAway, setIsAway] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
 
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {
-    const updateHeader = () => setIsScrolled(window.scrollY > 0)
+    let lastY = window.scrollY
+    // Steps aside while scrolling down, comes back on any scroll up
+    const updateHeader = (y: number) => {
+      setIsScrolled(y > 0)
+      if (Math.abs(y - lastY) < 6) return
+      setIsAway(y > 160 && y > lastY)
+      lastY = y
+    }
 
-    updateHeader()
-    window.addEventListener('scroll', updateHeader, { passive: true })
-    return () => window.removeEventListener('scroll', updateHeader)
+    updateHeader(window.scrollY)
+    return onScroll(updateHeader)
   }, [])
 
   useEffect(() => {
@@ -58,13 +65,14 @@ export function Header() {
     'site-header',
     isScrolled ? 'site-header--scrolled' : '',
     menuOpen ? 'site-header--menu-open' : '',
+    isAway && !menuOpen ? 'site-header--away' : '',
   ].filter(Boolean).join(' ')
 
   return (
     <header className={headerClassName}>
       <div className="container site-header__inner">
         <Link className="brand" to="/" aria-label="Leakproof home" onClick={closeMenu}>
-          <img src={logo} alt="Leakproof" />
+          <img src={logo} alt="Leakproof" width="175" height="41" />
         </Link>
 
         <button
@@ -84,7 +92,7 @@ export function Header() {
             {navigation.map((item) => (
               <NavLink
                 key={item.path}
-                className={({ isActive }) => `site-nav__link ${isActive ? 'site-nav__link--active' : ''}`}
+                className="site-nav__link bracket-link"
                 to={item.path}
                 onClick={closeMenu}
               >

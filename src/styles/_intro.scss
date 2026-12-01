@@ -1,35 +1,24 @@
 @use 'tokens' as *;
 
+// Set by the inline script in index.html before the prerendered page paints
+.intro-pending {
+  body { background: $ink; }
+
+  .site-header,
+  .stack-hero__lede,
+  .stack-hero__actions,
+  .stack-hero__scene,
+  main > section:not(.stack-hero),
+  .site-footer,
+  .stack-hero h1 { visibility: hidden; }
+}
+
 body.intro-running {
   background: $ink;
 
   .site-header { opacity: 0; pointer-events: none; }
   main > section:not(.stack-hero),
   .site-footer { visibility: hidden; }
-}
-
-.site-intro {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: $ink;
-  pointer-events: none;
-
-  &[hidden] { display: none; }
-}
-
-.stack-hero--intro-running {
-  position: relative;
-  isolation: isolate;
-
-  h1,
-  .stack-hero__actions {
-    position: relative;
-    z-index: 2;
-  }
-
-  h1 { transform-origin: center; will-change: transform; }
-  .stack-hero__scene { position: relative; z-index: 3; }
 }
 
 .stack-hero--intro-holding .stack-scene {
@@ -40,6 +29,7 @@ body.intro-running {
 
 .stack-hero--intro-preparing {
   h1,
+  .stack-hero__lede,
   .stack-hero__actions,
   .stack-hero__scene { visibility: hidden; }
 }

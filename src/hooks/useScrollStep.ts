@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react'
-import { scrollToY } from '../utils/smoothScroll'
+import { onScroll, scrollToY } from '../utils/smoothScroll'
 
 const pageTop = (element: HTMLElement) => element.getBoundingClientRect().top + window.scrollY
 
@@ -25,11 +25,11 @@ export function useScrollStep(sectionRef: RefObject<HTMLElement>, count: number)
     }
 
     update()
-    window.addEventListener('scroll', update, { passive: true })
+    const stopScrollUpdates = onScroll(update)
     window.addEventListener('resize', update)
     pinned.addEventListener('change', update)
     return () => {
-      window.removeEventListener('scroll', update)
+      stopScrollUpdates()
       window.removeEventListener('resize', update)
       pinned.removeEventListener('change', update)
     }

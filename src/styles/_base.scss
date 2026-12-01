@@ -1,4 +1,5 @@
 @use 'tokens' as *;
+@use 'brackets' as *;
 
 *,
 *::before,
@@ -98,7 +99,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba($blue, 0.28);
+  outline: 2px solid var(--focus-ring, #{$blue});
   outline-offset: 3px;
 }
 
@@ -111,6 +112,24 @@ textarea:focus-visible {
   width: min(calc(100% - 48px), $container);
   margin-inline: auto;
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 14px;
+  left: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: $blue;
+  color: $white;
+  font-weight: 700;
+  translate: 0 -200%;
+  transition: translate 200ms $ease-out;
+
+  &:focus-visible { translate: none; }
+}
+
+#main:focus { outline: none; }
 
 .visually-hidden {
   position: absolute;
@@ -176,7 +195,7 @@ textarea:focus-visible {
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.button svg {
+.button > svg {
   transition: transform 180ms ease;
 }
 
@@ -186,12 +205,39 @@ textarea:focus-visible {
   transform: translateY(-2px);
 }
 
-.button:hover svg {
+.button:hover > svg {
   transform: translateX(3px);
 }
 
 .button:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.97);
+}
+
+// The arrow leaves on the right and a copy arrives from the left
+.button__arrow {
+  display: inline-grid;
+  overflow: hidden;
+
+  svg {
+    grid-area: 1 / 1;
+    transition: translate 460ms $ease-snap;
+  }
+
+  svg + svg { translate: -170% 0; }
+}
+
+.button:focus-visible .button__arrow,
+.button:hover .button__arrow {
+  svg { translate: 170% 0; }
+  svg + svg { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button__arrow svg { transition: none; }
+  .button:hover .button__arrow svg,
+  .button:focus-visible .button__arrow svg { translate: none; }
+  .button:hover .button__arrow svg + svg,
+  .button:focus-visible .button__arrow svg + svg { visibility: hidden; }
 }
 
 .button--small {
@@ -207,8 +253,9 @@ textarea:focus-visible {
 }
 
 .button--light:hover {
-  border-color: $cream;
-  background: $cream;
+  border-color: var(--light-button-hover, #{$blue});
+  background: var(--light-button-hover, #{$blue});
+  color: $white;
 }
 
 .button--outline {
@@ -224,6 +271,8 @@ textarea:focus-visible {
 }
 
 .arrow-link {
+  @include brackets(-0.55em);
+
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -237,6 +286,13 @@ textarea:focus-visible {
   transition: transform 180ms ease;
 }
 
-.arrow-link:hover svg {
+.arrow-link:focus-visible { @include brackets-on; }
+
+@media (hover: hover) {
+  .arrow-link:hover { @include brackets-on; }
+}
+
+.arrow-link:hover svg,
+.arrow-link:focus-visible svg {
   transform: translate(3px, -3px);
 }

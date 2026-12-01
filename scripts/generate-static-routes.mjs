@@ -4,6 +4,7 @@ import { blogPosts } from '../src/data/blogPosts.ts'
 import { staticPageMetadata } from '../src/data/pageMetadata.ts'
 import { projects } from '../src/data/projects.ts'
 import { getProjectMetadata } from '../src/utils/projectMetadata.ts'
+import { render } from '../dist-server/entry-server.js'
 
 const outputDirectory = join(process.cwd(), 'dist')
 const siteUrl = 'https://leakproof.me'
@@ -36,6 +37,10 @@ function getCanonicalUrl(path) {
 }
 
 function getStructuredData(route) {
+  if (route.structuredData) {
+    return route.structuredData
+  }
+
   if (route.type !== 'article') {
     return null
   }
@@ -88,6 +93,7 @@ function renderRouteHtml(route, options = {}) {
   }
 
   return template
+    .replace('<div id="root"></div>', `<div id="root">${render(route.path)}</div>`)
     .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/s, `<meta name="description" content="${description}" />`)
     .replace('</head>', `    ${metadata.join('\n    ')}\n  </head>`)
