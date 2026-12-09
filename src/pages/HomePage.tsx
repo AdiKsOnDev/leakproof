@@ -4,14 +4,14 @@ import { StackHero } from '../components/StackHero'
 import { ComponentCards } from '../components/stack-scene/ComponentCards'
 import { ProcessTimeline } from '../components/ProcessTimeline'
 import { ServicesTeaser } from '../components/ServicesTeaser'
-import { heroHeadlineLines, heroLede } from '../data/heroIntro'
+import { heroHeadlineLines } from '../data/heroIntro'
 import { ContactButton } from '../components/ui/ContactButton'
 import { CallToAction } from '../components/ui/CallToAction'
 
 export function HomePage() {
   return (
     <>
-      <StackHero lines={heroHeadlineLines} lede={heroLede} cards={<ComponentCards />} actions={<ContactButton light />} intro preview landing />
+      <StackHero lines={heroHeadlineLines} cards={<ComponentCards />} actions={<ContactButton light />} intro preview landing />
 
       <CraftStatement />
 

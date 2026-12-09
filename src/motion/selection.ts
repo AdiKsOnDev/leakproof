@@ -5,8 +5,8 @@ import { ease, prefersReducedMotion } from '../utils/motion'
 /*
  * The one Leakproof mark that moves down the page, drawn in viewport coordinates on a fixed
  * overlay. It opens around one element at a time and follows it as the page scrolls:
- *   holdSelection   opens and stays (the hero heading as it types, then the hero button)
- *   visitSelection  opens around a section while it loads, then closes and blinks out there
+ *   holdSelection   opens and stays (the hero heading as it types)
+ *   visitSelection  opens around a section while it loads, or the hero button, then closes and blinks out there
  * To move on, it closes into the logo, travels, and snaps open around the next element. After
  * a visit, the next move starts from where it blinked out.
  */
@@ -191,9 +191,10 @@ export function holdSelection(element: HTMLElement, { size = markSize(), openDur
 }
 
 /** Opens around `element`, calls `onOpen` as it arrives, then closes and blinks out `holdFor` seconds after opening */
-export function visitSelection(element: HTMLElement, { holdFor, onOpen }: { holdFor: number; onOpen: () => void }) {
-  if (!draw || reserved) {
-    onOpen()
+export function visitSelection(element: HTMLElement, { holdFor, onOpen }: { holdFor: number; onOpen?: () => void }) {
+  if (element === target) return
+  if (!draw || reserved || reduced) {
+    onOpen?.()
     return
   }
   moveTo(element, { stay: false, openDuration: 0.35, holdFor, onOpen })

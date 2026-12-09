@@ -57,7 +57,7 @@ $heading-grey: #6f6d69;
   }
 }
 
-// Landing: the home page's opening hero, with a lede under the heading
+// Landing: the home page's opening hero
 .stack-hero--landing {
   .stack-hero__head {
     display: flex;
@@ -69,15 +69,6 @@ $heading-grey: #6f6d69;
   h1 {
     width: fit-content;
     max-width: 100%;
-  }
-
-  .stack-hero__lede {
-    max-width: 46ch;
-    margin: clamp(20px, 3.4svh, 36px) auto 0;
-    color: rgba($white, 0.72);
-    font-size: clamp(1.05rem, 1.45vw, 1.3rem);
-    line-height: 1.45;
-    text-align: center;
   }
 
   .stack-hero__actions { margin-top: clamp(20px, 3.4svh, 36px); }

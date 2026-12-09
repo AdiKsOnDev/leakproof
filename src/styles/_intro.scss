@@ -5,7 +5,6 @@
   body { background: $ink; }
 
   .site-header,
-  .stack-hero__lede,
   .stack-hero__actions,
   .stack-hero__scene,
   main > section:not(.stack-hero),
@@ -29,7 +28,6 @@ body.intro-running {
 
 .stack-hero--intro-preparing {
   h1,
-  .stack-hero__lede,
   .stack-hero__actions,
   .stack-hero__scene { visibility: hidden; }
 }

@@ -36,10 +36,7 @@ export function RecentWork() {
   return (
     <section className="recent-work" aria-labelledby="recent-work-heading">
       <div className="container" data-frame-reveal>
-        <header className="recent-work__head">
-          <h2 id="recent-work-heading">Recent work</h2>
-          <p>A rebuild for a client, and two concepts drawn for Dubai businesses.</p>
-        </header>
+        <h2 className="recent-work__heading" id="recent-work-heading">Recent work</h2>
 
         <article className="featured-work">
           <Link className="featured-work__shot" to={featuredPath} tabIndex={-1} aria-hidden="true" data-frame-unit>
@@ -49,12 +46,6 @@ export function RecentWork() {
             <h3 data-frame-unit><ProjectLogo project={featured} className="featured-work__logo" /></h3>
             <p className="featured-work__line">{featured.service} for a company whose software analyses every customer call.</p>
             <FeaturedResult />
-            {featured.feedback?.emphasis && (
-              <blockquote className="featured-work__quote" data-frame-unit>
-                <p>“{featured.feedback.emphasis}.”</p>
-                <footer>{featured.feedback.attribution}</footer>
-              </blockquote>
-            )}
             <ArrowLink to={featuredPath}>Read the case study</ArrowLink>
           </div>
         </article>

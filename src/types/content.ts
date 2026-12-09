@@ -60,6 +60,6 @@ export interface Project {
   summary: string
   overview?: string
   screenshots: [ProjectScreenshot, ...ProjectScreenshot[]]
-  feedback?: { heading: string; context: string; quote: string; emphasis?: string; attribution: string }
+  feedback?: { heading: string; context: string; quote: string; attribution: string }
   traffic?: { before: string; after: string; label: string; context: string; source: string }
 }

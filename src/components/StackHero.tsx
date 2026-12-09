@@ -6,14 +6,12 @@ interface StackHeroProps {
   lines: string[]
   /** The row of cards laid over the front of the editor */
   cards: ReactNode
-  /** One line under the heading saying what we do */
-  lede?: string
   actions?: ReactNode
-  /** Types the heading out inside the opening brackets, which then hold the button */
+  /** Types the heading out inside the opening brackets, which then frame the button */
   intro?: boolean
   /** Splits the editor to show the page it builds */
   preview?: boolean
-  /** The home page's opening hero: a lede under the heading, filling the first screen on phones */
+  /** The home page's opening hero, filling the first screen on phones */
   landing?: boolean
 }
 
@@ -31,7 +29,7 @@ function TypedHeading({ lines }: { lines: string[] }) {
   )
 }
 
-export function StackHero({ lines, cards, lede, actions, intro = false, preview = false, landing = false }: StackHeroProps) {
+export function StackHero({ lines, cards, actions, intro = false, preview = false, landing = false }: StackHeroProps) {
   const heroRef = useRef<HTMLElement>(null)
   useHeroIntro(heroRef, intro)
 
@@ -41,7 +39,6 @@ export function StackHero({ lines, cards, lede, actions, intro = false, preview 
         {intro
           ? <TypedHeading lines={lines} />
           : <h1>{lines.map((line, index) => <span className={lineClass(index)} key={line}>{line}</span>)}</h1>}
-        {lede && <p className="stack-hero__lede">{lede}</p>}
         {actions && <div className="stack-hero__actions">{actions}</div>}
       </div>
       <div className="stack-hero__scene">
