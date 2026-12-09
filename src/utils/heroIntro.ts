@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'
-import { holdSelection, reserveSelection } from '../motion/selection'
+import { holdSelection, reserveSelection, visitSelection } from '../motion/selection'
 import { lockScroll } from './smoothScroll'
 import { ease, prefersReducedMotion, reducedMotionQuery } from './motion'
 
@@ -17,20 +17,20 @@ export function afterHeroIntro(callback: () => void) {
   return () => window.removeEventListener('site-intro-complete', callback)
 }
 
-/** Hands the mark to the hero's button, where it stays */
-export function holdHeroAction(hero: HTMLElement) {
+/** Frames the hero's button for a moment, then the mark blinks out */
+export function frameHeroAction(hero: HTMLElement) {
   const action = hero.querySelector<HTMLElement>('.stack-hero__actions .button')
-  if (action) holdSelection(action)
+  if (action) visitSelection(action, { holdFor: 1 })
 }
 
 /**
- * The mark opens around the heading as it types, then travels to the button while the scene
- * and the header come in. Escape, a resize or leaving the tab skips to the end.
+ * The mark opens around the heading as it types, then travels to the button and blinks out
+ * while the scene and the header come in. Escape, a resize or leaving the tab skips to the end.
  */
 export function playHeroIntro(hero: HTMLElement, onComplete: () => void) {
   const heading = hero.querySelector<HTMLElement>('h1')
   const characters = Array.from(hero.querySelectorAll<HTMLElement>('.stack-hero__character'))
-  const entering = Array.from(hero.querySelectorAll<HTMLElement>('.stack-hero__lede, .stack-hero__actions'))
+  const entering = Array.from(hero.querySelectorAll<HTMLElement>('.stack-hero__actions'))
   const header = document.querySelector<HTMLElement>('.site-header')
   const lockedElements = Array.from(document.querySelectorAll<HTMLElement>('.site-header, .site-footer, main > section:not(.stack-hero), .stack-hero__actions'))
   const inertStates = lockedElements.map((element) => element.inert)
@@ -51,7 +51,7 @@ export function playHeroIntro(hero: HTMLElement, onComplete: () => void) {
     document.body.classList.remove('intro-running')
     unlockScroll()
     lockedElements.forEach((element, index) => { element.inert = inertStates[index] })
-    holdHeroAction(hero)
+    frameHeroAction(hero)
     window.removeEventListener('resize', finish)
     window.removeEventListener('keydown', onKeyDown)
     preference.removeEventListener('change', finish)
@@ -106,7 +106,7 @@ export function playHeroIntro(hero: HTMLElement, onComplete: () => void) {
       .call(() => hero.classList.remove('stack-hero--intro-holding'), [], textAt)
       .to(entering, { autoAlpha: 1, y: 0, duration: 0.7, ease: ease.out, stagger: 0.07 }, textAt + 0.05)
       .call(() => {
-        holdHeroAction(hero)
+        frameHeroAction(hero)
         unlockScroll()
         unlockScroll = () => {}
       }, [], textAt + 0.25)

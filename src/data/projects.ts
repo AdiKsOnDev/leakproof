@@ -56,7 +56,6 @@ export const projects: Project[] = [
       heading: 'Passed on to management',
       context: 'A lead shared the website with their management team. SentimentAI told us that the positive response helped get another meeting scheduled.',
       quote: '[REDACTED NAME] mentioned that they referred their management to our website and observed positive feedback all around. This was the final push for them to schedule another meeting with us',
-      emphasis: 'This was the final push for them to schedule another meeting with us',
       attribution: 'CEO of SentimentAI, relaying feedback from a lead',
     },
     traffic: {
