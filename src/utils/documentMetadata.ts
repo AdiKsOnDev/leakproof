@@ -1,4 +1,5 @@
 import thumbnailUrl from '../../assets/thumbnail.png'
+import { pageTitle } from './pageTitle'
 
 interface DocumentMetadata {
   title: string
@@ -35,13 +36,14 @@ export function updateDocumentMetadata({
   const canonicalPath = path === '/' ? '/' : `${path.replace(/\/$/, '')}/`
   const url = `${siteUrl}${canonicalPath}`
 
-  document.title = title
+  const tabTitle = pageTitle(title)
+  document.title = tabTitle
   if (noIndex) {
     setMetaTag('meta[name="robots"]', 'name', 'robots', 'noindex, follow')
   }
   if (!noIndex) document.head.querySelector('meta[name="robots"]')?.remove()
   setMetaTag('meta[name="description"]', 'name', 'description', description)
-  setMetaTag('meta[property="og:title"]', 'property', 'og:title', title)
+  setMetaTag('meta[property="og:title"]', 'property', 'og:title', tabTitle)
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', description)
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', type)
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', url)
@@ -54,7 +56,7 @@ export function updateDocumentMetadata({
   setMetaTag('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
   setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', socialImageUrl)
   setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', 'Leakproof logo on an off-white background')
-  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title)
+  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', tabTitle)
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description)
 
   let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')

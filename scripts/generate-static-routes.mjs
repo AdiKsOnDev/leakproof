@@ -4,6 +4,7 @@ import { blogPosts } from '../src/data/blogPosts.ts'
 import { staticPageMetadata } from '../src/data/pageMetadata.ts'
 import { projects } from '../src/data/projects.ts'
 import { getProjectMetadata } from '../src/utils/projectMetadata.ts'
+import { pageTitle } from '../src/utils/pageTitle.ts'
 import { render } from '../dist-server/entry-server.js'
 
 const outputDirectory = join(process.cwd(), 'dist')
@@ -17,7 +18,7 @@ const routeMetadata = [
   ...projects.map(getProjectMetadata),
   ...blogPosts.map((post) => ({
     path: `/blog/${post.slug}`,
-    title: `${post.title} | Leakproof`,
+    title: post.title,
     description: post.seoDescription,
     type: 'article',
     publishedAt: post.publishedAt,
@@ -50,7 +51,7 @@ function getStructuredData(route) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: route.title.replace(' | Leakproof', ''),
+    headline: route.title,
     description: route.description,
     datePublished: route.publishedAt,
     dateModified: route.publishedAt,
@@ -62,7 +63,7 @@ function getStructuredData(route) {
 
 function renderRouteHtml(route, options = {}) {
   const canonicalUrl = getCanonicalUrl(route.path)
-  const title = escapeHtml(route.title)
+  const title = escapeHtml(pageTitle(route.title))
   const description = escapeHtml(route.description)
   const structuredData = getStructuredData(route)
   const metadata = [
@@ -114,7 +115,7 @@ for (const route of routeMetadata) {
 
 const notFoundRoute = {
   path: '/404',
-  title: 'Page Not Found | Leakproof',
+  title: 'Page Not Found',
   description: 'The page you were looking for does not exist or has moved.',
 }
 

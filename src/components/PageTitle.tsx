@@ -22,7 +22,7 @@ export function PageTitle() {
 
     if (post) {
       updateDocumentMetadata({
-        title: `${post.title} | Leakproof`,
+        title: post.title,
         description: post.seoDescription,
         path,
         type: 'article',
@@ -42,7 +42,7 @@ export function PageTitle() {
     }
 
     const metadata = staticPageMetadata.find((metadataEntry) => metadataEntry.path === path) ?? {
-      title: 'Page Not Found | Leakproof',
+      title: 'Page Not Found',
       description: 'The page you were looking for does not exist or has moved.',
     }
 
