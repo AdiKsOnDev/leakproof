@@ -1,5 +1,7 @@
 @use 'tokens' as *;
 
+$on-ink-line: rgba($white, 0.16);
+
 .services-teaser {
   padding-block: clamp(80px, 10vw, 140px);
   background: $ink;
@@ -8,37 +10,75 @@
 
 .services-teaser__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  gap: clamp(40px, 6vw, 96px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 40px 24px;
   align-items: center;
 }
 
 .services-teaser__copy {
+  grid-column: 1 / span 6;
+
   h2 { max-width: 16ch; margin: 0 0 20px; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.02; }
   p { max-width: 38ch; margin: 0 0 28px; color: rgba($white, 0.68); font-size: clamp(1rem, 1.45vw, 1.2rem); }
 }
 
 .services-teaser .arrow-link { border-color: currentColor; }
 
+// The tools in white on the hairline grid; the mark holds one at a time, which lights up in its colours
 .services-teaser__stack {
   display: grid;
+  grid-column: 8 / span 5;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
   margin: 0;
   padding: 0;
+  border-top: 1px solid $on-ink-line;
+  border-left: 1px solid $on-ink-line;
   list-style: none;
 
   li {
+    position: relative;
     display: grid;
     aspect-ratio: 1;
     place-items: center;
-    border-radius: $radius;
-    background: $paper;
+    border-right: 1px solid $on-ink-line;
+    border-bottom: 1px solid $on-ink-line;
+    transition: background-color 300ms ease;
+
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: 1;
+      top: -7px;
+      bottom: -7px;
+      width: 16%;
+      border: 3px solid $white;
+      content: '';
+      opacity: 0;
+      transition: opacity 160ms ease, translate 420ms $ease-snap;
+    }
+
+    &::before { left: -7px; border-right: 0; translate: -10px 0; }
+    &::after { right: -7px; border-left: 0; translate: 10px 0; }
   }
 
-  svg { width: 38%; height: 38%; }
+  svg { width: 34%; height: 34%; }
+  li:not(.is-held) path { fill: currentColor; }
+
+  .is-held {
+    background: $paper;
+
+    &::before,
+    &::after { opacity: 1; translate: 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li,
+    li::before,
+    li::after { transition: none; }
+  }
 }
 
-@media (max-width: 800px) {
-  .services-teaser__layout { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .services-teaser__copy,
+  .services-teaser__stack { grid-column: 1 / -1; }
 }

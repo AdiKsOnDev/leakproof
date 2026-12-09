@@ -13,7 +13,6 @@ export const newWebsiteHeadline = ['You run the business.', 'We build your websi
 
 export const newWebsiteAftercare = {
   title: 'We stay after launch.',
-  intro: 'A new website should not leave you on your own. Run it yourself, hand it to someone else, or leave it with us.',
   points: [
     { title: 'Admin panel', text: 'Change text, prices and photos without calling a developer.', icon: PanelsTopLeft },
     { title: 'Clear documentation', text: 'Any developer can pick up the code where we left it.', icon: BookOpen },

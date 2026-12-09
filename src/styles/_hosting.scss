@@ -40,7 +40,6 @@ $hostinger-purple: #673de6;
   gap: 6px;
   padding: 26px;
   overflow: hidden;
-  border-radius: $radius;
   color: $white;
 
   p { margin: auto 0 0; color: rgba($white, 0.72); font-size: 0.95rem; }
@@ -86,7 +85,6 @@ $hostinger-purple: #673de6;
   flex: none;
   padding: 4px 12px;
   border: 1px solid $vercel-border;
-  border-radius: 999px;
   background: $vercel-black;
   color: $white;
   font-size: 0.8rem;

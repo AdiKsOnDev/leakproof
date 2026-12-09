@@ -28,7 +28,6 @@ $on-ink-line: rgba($white, 0.16);
 .featured-work__shot {
   grid-column: 1 / span 7;
   overflow: hidden;
-  border-radius: $radius;
   box-shadow: 0 0 0 1px $on-ink-line;
 
   img {
@@ -149,7 +148,6 @@ $on-ink-line: rgba($white, 0.16);
   width: clamp(280px, 26vw, 420px);
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: $radius;
   box-shadow: 0 0 0 1px rgba($white, 0.24);
   opacity: 0;
   visibility: hidden;
@@ -186,6 +184,5 @@ $on-ink-line: rgba($white, 0.16);
     width: 100%;
     height: auto;
     margin-top: 10px;
-    border-radius: 12px;
   }
 }

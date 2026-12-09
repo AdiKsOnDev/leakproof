@@ -8,18 +8,17 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid transparent;
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  transition: background-color 180ms ease, border-color 180ms ease, backdrop-filter 180ms ease, translate 480ms $ease-out;
+  transition: background-color 180ms ease, box-shadow 180ms ease, backdrop-filter 180ms ease, translate 480ms $ease-out;
 }
 
 .site-header--away:not(:focus-within) { translate: 0 -100%; }
 
 .site-header--scrolled,
 .site-header--menu-open {
-  border-bottom-color: rgba($ink, 0.1);
+  box-shadow: 0 1px 0 rgba($ink, 0.1);
   background: rgba($paper, 0.92);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);

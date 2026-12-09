@@ -18,7 +18,6 @@
 .blog-card {
   overflow: hidden;
   border: 1px solid rgba($ink, 0.1);
-  border-radius: $radius-large;
   background: $white;
   transition: border-color 180ms ease, transform 180ms ease;
 }
@@ -132,7 +131,6 @@
   z-index: 3;
   padding: 7px 11px;
   border: 1px solid currentColor;
-  border-radius: 999px;
   font-size: $font-size-caption;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -394,7 +392,6 @@
 
 .blog-article__thumbnail .blog-thumbnail {
   min-height: 460px;
-  border-radius: $radius-large;
   aspect-ratio: 2.2 / 1;
 }
 

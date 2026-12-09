@@ -8,12 +8,12 @@ export interface PageMetadataEntry {
 export const staticPageMetadata: PageMetadataEntry[] = [
   {
     path: '/work',
-    title: 'Our work | Leakproof',
+    title: 'Our work',
     description: 'Website projects by Leakproof, including the SentimentAI case study and floral shop and Dubai tour concepts with design notes.',
   },
   {
     path: '/',
-    title: 'Web design and development in Dubai | Leakproof',
+    title: 'Homepage',
     description: 'Leakproof fixes the website problems that cost Dubai businesses bookings, enquiries and orders.',
     structuredData: {
       '@context': 'https://schema.org',
@@ -27,22 +27,22 @@ export const staticPageMetadata: PageMetadataEntry[] = [
   },
   {
     path: '/services',
-    title: 'Services | Leakproof',
+    title: 'Services',
     description: 'Websites planned, designed and built from scratch, with an admin panel, clear documentation and hosting you choose.',
   },
   {
     path: '/about',
-    title: 'About | Leakproof',
+    title: 'About',
     description: 'Learn how Leakproof finds and fixes the points where small-business websites lose customers.',
   },
   {
     path: '/contact',
-    title: 'Contact | Leakproof',
+    title: 'Contact',
     description: 'Send Leakproof your website for a free review of the route to your next booking or enquiry.',
   },
   {
     path: '/blog',
-    title: 'Blog | Leakproof',
+    title: 'Blog',
     description: 'Practical articles about local SEO, conversion problems and website redesigns for Dubai businesses.',
   },
 ]
