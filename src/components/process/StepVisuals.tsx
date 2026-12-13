@@ -37,7 +37,7 @@ function Refine() {
 function Launch() {
   return (
     <div className="step-visual step-visual--launch">
-      <span className="step-visual__status"><i />Live</span>
+      <span className="step-visual__status"><i />Live</span>{' '}
       <span className="step-visual__url">yourbusiness.com</span>
     </div>
   )

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
 import { useHeroIntro } from '../hooks/useHeroIntro'
 import { StackScene } from './stack-scene/StackScene'
 
@@ -21,9 +21,12 @@ function TypedHeading({ lines }: { lines: string[] }) {
   return (
     <h1 aria-label={lines.join(' ')} tabIndex={-1}>
       {lines.map((line, lineIndex) => (
-        <span className={lineClass(lineIndex)} aria-hidden="true" key={line}>
-          {Array.from(line).map((character, index) => <span className="stack-hero__character" key={index}>{character}</span>)}
-        </span>
+        <Fragment key={line}>
+          {lineIndex > 0 && ' '}
+          <span className={lineClass(lineIndex)} aria-hidden="true">
+            {Array.from(line).map((character, index) => <span className="stack-hero__character" key={index}>{character}</span>)}
+          </span>
+        </Fragment>
       ))}
     </h1>
   )
@@ -38,7 +41,7 @@ export function StackHero({ lines, cards, actions, intro = false, preview = fals
       <div className="container stack-hero__head" data-reveal={intro ? undefined : 'rise'}>
         {intro
           ? <TypedHeading lines={lines} />
-          : <h1>{lines.map((line, index) => <span className={lineClass(index)} key={line}>{line}</span>)}</h1>}
+          : <h1>{lines.map((line, index) => <Fragment key={line}>{index > 0 && ' '}<span className={lineClass(index)}>{line}</span></Fragment>)}</h1>}
         {actions && <div className="stack-hero__actions">{actions}</div>}
       </div>
       <div className="stack-hero__scene">

@@ -154,6 +154,45 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'oraine',
+    name: 'Oraine Events',
+    tagline: 'Dubai wedding planning, from a single day to the full year before it.',
+    kind: 'mockup',
+    service: 'Wedding planner website',
+    services: ['Web design', 'Web development'],
+    category: 'Weddings and events',
+    summary: 'A Dubai wedding planner mockup where couples compare three packages by price and lead time, then see weddings the team has planned.',
+    screenshots: [
+      {
+        src: '/images/projects/oraine/home.webp',
+        alt: 'Oraine Events homepage with VERDE by candlelight set over a floral arch and a candlelit table on a lawn at dusk.',
+        width: 2000,
+        height: 1167,
+        title: 'Hero Section',
+        description: 'Couples picture the evening before they think about logistics. The opening view shows one finished setting, an arch and a long candlelit table at dusk, and names it like an invitation.',
+        details: 'Navigation stays small and to one side. Plan your event sits on the right of the header, so the next step is visible without competing with the photograph.',
+      },
+      {
+        src: '/images/projects/oraine/packages.webp',
+        alt: 'Oraine Events packages: The day from AED 18,000, Partial planning from AED 45,000 and Full planning from AED 120,000, each with how far ahead to book and what is included, above a couple’s quote.',
+        width: 2000,
+        height: 1144,
+        title: 'Choosing a package',
+        description: 'Dubai’s wedding season runs October to April, so timing matters as much as price. Each package states its starting price and how far ahead to book it.',
+        details: 'Every package includes the one before it, so couples only read what changes as they move up. A short quote from a couple sits underneath to answer the question of how it felt.',
+      },
+      {
+        src: '/images/projects/oraine/weddings.webp',
+        alt: 'Oraine Events weddings section with Leila & Omar walking under olive trees, beside the venue, guest count and what the team did.',
+        width: 2000,
+        height: 1163,
+        title: 'Weddings we have planned',
+        description: 'Past weddings show what each package looks like in practice. Every wedding gets a photograph, a one-line description and the couple’s names.',
+        details: 'Venue, guest count and what the team handled sit in the same three rows for every wedding. Couples can compare the scale of each one with their own plans.',
+      },
+    ],
+  },
 ]
 
 export function getProject(slug: string | undefined) {
