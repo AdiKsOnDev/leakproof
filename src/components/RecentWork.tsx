@@ -56,7 +56,7 @@ export function RecentWork() {
               <Link className="work-row" to={`/work/${project.slug}`} data-preview={project.screenshots[0].src}>
                 <span className="work-row__title">{project.name}</span>
                 <span className="work-row__line">{project.tagline}</span>
-                <span className="work-row__kind">{project.kind === 'concept' ? 'Concept' : project.service}</span>
+                <span className="work-row__kind">{project.kind === 'mockup' ? 'Mockup' : project.service}</span>
                 <ArrowUpRight className="work-row__arrow" aria-hidden="true" strokeWidth={1.6} />
                 <img className="work-row__thumb" src={project.screenshots[0].src} alt="" width={project.screenshots[0].width} height={project.screenshots[0].height} loading="lazy" decoding="async" />
               </Link>
