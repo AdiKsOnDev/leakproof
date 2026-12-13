@@ -8,7 +8,6 @@ function ChartCard() {
     <div className="ui-card ui-card--chart">
       <div className="ui-card__row">
         <span className="ui-card__label">Bookings</span>
-        <span className="ui-card__pill">+38%</span>
       </div>
       <strong className="ui-card__figure">126</strong>
       <div className="ui-card__chart">

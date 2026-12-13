@@ -4,7 +4,7 @@ Captured from the user's own running Oraine Events mockup. Screenshots show the 
 
 Files are WebP at quality 92, at native capture width (2000 px).
 
-- home.webp (2000 × 1167): Homepage with VERDE by candlelight over a floral arch and candlelit table.
+- home.webp (2000 × 1168): Homepage with VERDE by candlelight over a floral arch and candlelit table.
 - packages.webp (2000 × 1144): Three packages with prices, booking lead times and inclusions.
 - weddings.webp (2000 × 1163): Leila & Omar's wedding with venue, guests and what the team did.
 

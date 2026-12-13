@@ -550,15 +550,6 @@ $heading-grey: #6f6d69;
   &--short { width: 58%; }
 }
 
-.ui-card__pill {
-  padding: u(3) u(8);
-  border-radius: 999px;
-  background: $soft-blue;
-  color: $blue;
-  font-size: u(11);
-  font-weight: 700;
-}
-
 .ui-card__figure {
   font-size: u(32);
   letter-spacing: -0.05em;

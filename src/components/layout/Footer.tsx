@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container">
         <div className="site-footer__top">
-          <p className="site-footer__pitch">We build memorable websites consistent with your brand that people remember</p>
+          <p className="site-footer__pitch">We build memorable websites consistent with your brand</p>
           <nav className="site-footer__column" aria-label="Footer">
             <span className="site-footer__label">Explore</span>
             {links.map(({ label, path }) => <NavLink className="bracket-link" to={path} key={path}>{label}</NavLink>)}
