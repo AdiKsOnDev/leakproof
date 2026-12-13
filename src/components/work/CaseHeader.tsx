@@ -26,7 +26,7 @@ function FactList({ title, items }: { title: string; items?: string[] }) {
 }
 
 export function CaseHeader({ project }: { project: Project }) {
-  const isConcept = project.kind === 'concept'
+  const isMockup = project.kind === 'mockup'
 
   return (
     <header className="case-header">
@@ -34,8 +34,8 @@ export function CaseHeader({ project }: { project: Project }) {
         <Link className="project-back" to="/work"><ArrowLeft size={16} aria-hidden="true" />Our work</Link>
         <h1>{project.name}</h1>
         <p className="case-header__line">{project.tagline}</p>
-        {isConcept && <span className="case-header__tag">Concept</span>}
-        {project.website && !isConcept && (
+        {isMockup && <span className="case-header__tag">Mockup</span>}
+        {project.website && !isMockup && (
           <a className="case-header__visit" href={project.website} target="_blank" rel="noreferrer">
             Visit {project.name} <ArrowUpRight size={18} aria-hidden="true" />
           </a>

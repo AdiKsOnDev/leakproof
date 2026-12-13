@@ -47,7 +47,7 @@ export interface ProjectScreenshot {
 export interface Project {
   slug: string
   name: string
-  kind?: 'concept'
+  kind?: 'mockup'
   featured?: boolean
   website?: string
   logo?: { src: string; width: number; height: number }

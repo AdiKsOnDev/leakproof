@@ -9,7 +9,7 @@ export const staticPageMetadata: PageMetadataEntry[] = [
   {
     path: '/work',
     title: 'Our work',
-    description: 'Website projects by Leakproof, including the SentimentAI case study and floral shop and Dubai tour concepts with design notes.',
+    description: 'Website projects by Leakproof, including the SentimentAI case study and floral shop and Dubai tour mockups with design notes.',
   },
   {
     path: '/',

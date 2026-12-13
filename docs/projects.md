@@ -16,10 +16,10 @@ The native screenshot dialog supports previous/next controls, arrow keys and Esc
 
 DESIGN.md from the main checkout is the visual authority; its local copy remains ignored by Git as configured by the project.
 
-## Featured work and concepts
+## Featured work and mockups
 
-Set `featured: true` on the main client project. It appears first and spans the work grid, with its supplied feedback excerpt and sourced traffic figures beneath it. Other entries stay in the responsive two-column grid. Work cards show the project category above the name, or Concept for concept work. SentimentAI is the featured project.
+Set `featured: true` on the main client project. It appears first and spans the work grid, with its supplied feedback excerpt and sourced traffic figures beneath it. Other entries stay in the responsive two-column grid. Work cards show the project category above the name, or Mockup for mockup work. SentimentAI is the featured project.
 
-Set `kind: 'concept'` on concept work. It receives a quiet Concept label, a View design notes link, and concept-specific page metadata. The first screenshot's notes appear beside the opening image; the remaining screenshots have their own captions. A concept has no deployment link. Omit `website`, feedback and traffic when they do not apply.
+Set `kind: 'mockup'` on mockup work. It receives a quiet Mockup label, a View design notes link, and mockup-specific page metadata. The first screenshot's notes appear beside the opening image; the remaining screenshots have their own captions. A mockup has no deployment link. Omit `website`, feedback and traffic when they do not apply.
 
 Project metadata is shared between the browser and static route generator through `src/utils/projectMetadata.ts`. New records automatically receive a work entry, gallery route, metadata and sitemap entry.
