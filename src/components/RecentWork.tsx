@@ -18,8 +18,8 @@ function FeaturedResult() {
     <figure className="featured-work__result" data-frame-unit>
       <p>
         <span className="visually-hidden">{`From ${traffic.before} to ${traffic.after.replace('~', 'about ')}`}</span>
-        <span aria-hidden="true">{traffic.before}</span>
-        <ArrowRight aria-hidden="true" strokeWidth={1.4} />
+        <span aria-hidden="true">{traffic.before}</span>{' '}
+        <ArrowRight aria-hidden="true" strokeWidth={1.4} />{' '}
         <span aria-hidden="true">{traffic.after}</span>
       </p>
       <figcaption>{traffic.label} after the rebuild. {traffic.source}</figcaption>
