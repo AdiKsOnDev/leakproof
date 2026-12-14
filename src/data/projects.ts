@@ -168,7 +168,7 @@ export const projects: Project[] = [
         src: '/images/projects/oraine/home.webp',
         alt: 'Oraine Events homepage with VERDE by candlelight set over a floral arch and a candlelit table on a lawn at dusk.',
         width: 2000,
-        height: 1167,
+        height: 1168,
         title: 'Hero Section',
         description: 'Couples picture the evening before they think about logistics. The opening view shows one finished setting, an arch and a long candlelit table at dusk, and names it like an invitation.',
         details: 'Navigation stays small and to one side. Plan your event sits on the right of the header, so the next step is visible without competing with the photograph.',
