@@ -1,7 +1,9 @@
 import {
   BookOpen,
+  KeyRound,
   PanelsTopLeft,
   Wrench,
+  type LucideIcon,
 } from 'lucide-react'
 
 export const servicesTeaser = {
@@ -18,6 +20,20 @@ export const newWebsiteAftercare = {
     { title: 'Clear documentation', text: 'Any developer can pick up the code where we left it.', icon: BookOpen },
     { title: 'Maintenance on request', text: 'Updates, backups and fixes whenever you want us to handle them.', icon: Wrench },
   ],
+}
+
+const [adminPanel, documentation, maintenance] = newWebsiteAftercare.points
+const reasons: { title: string; text: string; icon: LucideIcon; featured?: boolean }[] = [
+  { ...maintenance, featured: true },
+  { title: 'You own everything', text: 'You keep every login, so the site, the domain and the code stay yours.', icon: KeyRound },
+  adminPanel,
+  documentation,
+]
+
+export const aboutReasons = {
+  title: 'Why work with Leakproof',
+  text: 'We build your website so you never depend on us, and we stay on if you want us to.',
+  points: reasons,
 }
 
 export const newWebsiteConventions = {
