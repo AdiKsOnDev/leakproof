@@ -7,7 +7,7 @@ import { ProjectLogo } from './ProjectLogo'
 function Quote({ feedback }: { feedback: NonNullable<Project['feedback']> }) {
   return (
     <figure className="case-header__quote">
-      <span className="case-header__quote-mark" aria-hidden="true">“</span>
+      <span className="quote-mark" aria-hidden="true">“</span>
       <blockquote><p>{feedback.quote}</p></blockquote>
       <figcaption>{feedback.attribution}</figcaption>
     </figure>

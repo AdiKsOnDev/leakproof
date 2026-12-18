@@ -76,15 +76,6 @@
   figcaption { color: $muted; font-size: 0.95rem; }
 }
 
-.case-header__quote-mark {
-  display: block;
-  height: 0.55em;
-  color: $blue;
-  font-size: 3.5rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
 .case-header__about {
   margin-top: clamp(40px, 5vw, 64px);
 

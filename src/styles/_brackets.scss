@@ -28,6 +28,37 @@
   }
 }
 
+// Corner brackets that close around a grid cell; the cell needs position: relative
+@mixin cell-brackets($color) {
+  position: relative;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: 1;
+    top: -7px;
+    bottom: -7px;
+    width: 16%;
+    border: 3px solid $color;
+    content: '';
+    opacity: 0;
+    transition: opacity 160ms ease, translate 420ms $ease-snap;
+  }
+
+  &::before { left: -7px; border-right: 0; translate: -10px 0; }
+  &::after { right: -7px; border-left: 0; translate: 10px 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after { transition: none; }
+  }
+}
+
+@mixin cell-brackets-on {
+  &::before,
+  &::after { opacity: 1; translate: 0 0; }
+}
+
 @mixin brackets-on {
   &::before,
   &::after { opacity: 1; translate: 0 -50%; }

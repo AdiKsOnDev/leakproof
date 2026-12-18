@@ -123,6 +123,15 @@
   object-fit: cover;
 }
 
+.quote-mark {
+  display: block;
+  height: 0.55em;
+  color: $blue;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .photo-credit {
   display: block;
   color: $muted;
