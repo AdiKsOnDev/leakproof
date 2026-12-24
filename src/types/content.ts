@@ -1,4 +1,3 @@
-
 export interface PhotoAsset {
   id?: string
   src: string

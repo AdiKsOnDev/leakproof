@@ -151,33 +151,6 @@ textarea:focus-visible {
     $cream;
 }
 
-.industry-theme--clinics {
-  --industry-accent: #17685c;
-  --industry-accent-soft: #e5f3f0;
-}
-
-.industry-theme--tour-operators {
-  --industry-accent: #a75024;
-  --industry-accent-soft: #f8ece4;
-}
-
-.industry-theme--wellness {
-  --industry-accent: #76507f;
-  --industry-accent-soft: #f3eaf5;
-}
-
-.industry-theme--home-services {
-  --industry-accent: #496838;
-  --industry-accent-soft: #edf2e8;
-}
-
-.lead {
-  font-family: $font-sans;
-  font-size: $font-size-content;
-  letter-spacing: -0.025em;
-  line-height: 1.45;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -238,12 +211,6 @@ textarea:focus-visible {
   .button:focus-visible .button__arrow svg + svg { visibility: hidden; }
 }
 
-.button--small {
-  min-height: 44px;
-  padding-inline: 20px;
-  font-size: $font-size-button;
-}
-
 .button--light {
   border-color: $white;
   background: $white;
@@ -253,18 +220,6 @@ textarea:focus-visible {
 .button--light:hover {
   border-color: var(--light-button-hover, #{$blue});
   background: var(--light-button-hover, #{$blue});
-  color: $white;
-}
-
-.button--outline {
-  border-color: $ink;
-  background: transparent;
-  color: $ink;
-}
-
-.button--outline:hover {
-  border-color: $ink;
-  background: $ink;
   color: $white;
 }
 
