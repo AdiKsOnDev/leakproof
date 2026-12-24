@@ -2,7 +2,6 @@
 
 @media (max-width: 1024px) {
   .page-hero__grid,
-  .industry-hero__grid,
   .contact-page__grid {
     gap: 55px;
   }
@@ -140,26 +139,14 @@
 
   .page-hero__grid,
   .craft-statement__layout,
-  .deliverables-section__grid,
-  .shared-needs-section__grid,
-  .industry-hero__grid,
   .contact-page__grid,
   .cta-panel {
     grid-template-columns: 1fr;
   }
 
   .blog-card--featured > a,
-  .blog-article__layout,
-  .ownership-panel {
+  .blog-article__layout {
     grid-template-columns: 1fr;
-  }
-
-  .ownership-panel {
-    gap: 55px;
-  }
-
-  .ownership-panel__handover {
-    width: min(100%, 560px);
   }
 
   .blog-card--featured .blog-thumbnail,
@@ -184,13 +171,8 @@
   }
 
   .page-hero__grid,
-  .industry-hero__grid,
   .contact-page__grid {
     gap: 50px;
-  }
-
-  .shared-needs-section__grid {
-    gap: 30px;
   }
 
   .reasons__tile {
@@ -218,113 +200,12 @@
     width: min(100%, 360px);
   }
 
-  .industry-grid,
-  .industry-detail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .industry-journey__heading {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .industry-journey__corner-icon--top {
-    right: -75px;
-  }
-
-  .industry-journey__corner-icon--bottom {
-    display: none;
-  }
-
-  .industry-journey__visual,
-  .industry-theme--home-services .industry-journey__visual {
-    height: auto;
-  }
-
-  .industry-journey__route {
-    display: none;
-  }
-
-  .industry-journey__path {
-    display: grid;
-    height: auto;
-    gap: 18px;
-  }
-
-  .industry-journey__path li,
-  .industry-theme--wellness .industry-journey__path li,
-  .industry-theme--home-services .industry-journey__path li,
-  .industry-theme--tour-operators .industry-journey__path li:nth-child(n),
-  .industry-theme--wellness .industry-journey__path li:nth-child(n),
-  .industry-theme--home-services .industry-journey__path li:nth-child(n),
-  .industry-journey__path li:nth-child(n) {
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    width: auto;
-    min-height: 0;
-    transform: none;
-  }
-
-  .industry-journey__path li:not(:last-child)::after {
-    position: absolute;
-    z-index: 2;
-    right: 50%;
-    bottom: -23px;
-    display: grid;
-    width: 28px;
-    height: 28px;
-    border: 1px solid $line;
-    border-radius: 50%;
-    background: $paper;
-    color: var(--industry-accent, #{$blue});
-    content: '↓';
-    font-size: $font-size-content;
-    place-items: center;
-    transform: translateX(50%);
-  }
-
-  .industry-journey__number {
-    margin-bottom: 35px;
-  }
-
-  .industry-theme--tour-operators .industry-detail-grid,
-  .industry-theme--wellness .industry-detail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .industry-theme--wellness .industry-detail-card--solution {
-    order: initial;
-  }
-
-  .industry-theme--home-services .industry-detail-card {
-    display: block;
-  }
-
-  .industry-theme--home-services .industry-detail-card h2 {
-    margin-bottom: 40px;
-  }
-
-
   .page-hero {
     padding: 75px 0 85px;
   }
 
   .page-hero__aside {
     max-width: 460px;
-  }
-
-  .industry-hero {
-    padding-bottom: 80px;
-  }
-
-  .back-link {
-    margin-bottom: 55px;
-  }
-
-  .industry-hero__metric {
-    max-width: 350px;
   }
 
   .contact-page {
@@ -349,86 +230,6 @@
 @keyframes mobile-directory-group {
   from { transform: translateY(-8px); opacity: 0.5; }
   to { transform: none; opacity: 1; }
-}
-
-@media (max-width: 1024px) {
-  .local-search-setup-grid article {
-    padding: 26px;
-  }
-
-  .local-search-measure,
-  .local-search-faq {
-    gap: 70px;
-  }
-}
-
-@media (max-width: 800px) {
-  .local-search-measure,
-  .local-search-faq {
-    grid-template-columns: 1fr;
-  }
-
-  .local-search-continuous {
-    gap: 32px;
-  }
-
-  .local-search-continuous ul {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .local-search-setup-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .local-search-setup-grid article {
-    grid-column: 1;
-  }
-
-  .local-search-process {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .local-search-process li:nth-child(2) {
-    border-right: 0;
-  }
-
-  .local-search-process li:nth-child(-n + 2) {
-    border-bottom: 1px solid $line;
-  }
-
-  .local-search-measure,
-  .local-search-faq {
-    gap: 55px;
-  }
-}
-
-@media (max-width: 560px) {
-  .local-search-demo__heading,
-  .local-search-section-heading {
-    margin-bottom: 36px;
-  }
-
-  .local-search-process {
-    grid-template-columns: 1fr;
-  }
-
-  .local-search-process li:nth-child(n) {
-    border-right: 0;
-    border-bottom: 1px solid $line;
-  }
-
-  .local-search-process li:last-child {
-    border-bottom: 0;
-  }
-
-  .local-search-measure > div > svg {
-    margin-bottom: 35px;
-  }
-
-  .local-search-faq__item > button {
-    align-items: flex-start;
-  }
 }
 
 @media (max-width: 560px) {
@@ -515,43 +316,12 @@
     display: block;
   }
 
-  .industry-card__body {
-    min-height: auto;
-    padding: 24px;
-  }
-
-  .ownership-panel {
-    margin-top: 50px;
-    padding: 38px 24px;
-  }
-
-  .ownership-panel__number {
-    display: none;
-  }
-
-  .ownership-panel__handover > div:nth-child(n) {
-    grid-template-columns: 34px 1fr;
-    transform: none;
-  }
-
-  .ownership-panel__handover strong {
-    grid-column: 2;
-  }
-
   .cta-panel {
     gap: 35px;
   }
 
   .cta-panel .button {
     width: 100%;
-  }
-
-  .industry-detail-card {
-    padding: 32px 25px;
-  }
-
-  .industry-detail-card h2 {
-    margin-bottom: 40px;
   }
 
   .contact-form-panel {

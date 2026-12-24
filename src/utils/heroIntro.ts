@@ -4,8 +4,6 @@ import { lockScroll } from './smoothScroll'
 import { ease, prefersReducedMotion, reducedMotionQuery } from './motion'
 
 let running = false
-/** True while the opening intro owns the screen */
-export const heroIntroRunning = () => running
 
 /** Calls `callback` once the opening intro has finished, or at once if none is running; returns a cancel */
 export function afterHeroIntro(callback: () => void) {

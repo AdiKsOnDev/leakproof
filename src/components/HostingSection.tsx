@@ -54,7 +54,6 @@ function PlatformCell({ platform, name, logo, line, tag, children }: PlatformCel
 }
 
 export function HostingSection() {
-
   return (
     <section className="hosting" aria-labelledby="hosting-heading">
       <div className="container">

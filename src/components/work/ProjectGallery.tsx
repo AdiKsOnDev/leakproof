@@ -26,11 +26,18 @@ export function ProjectGallery({ project, introduction }: {
           </figure>
         ))}
       </div>
-      <dialog data-lenis-prevent className="project-viewer" ref={dialogRef} aria-label={`${project.name} website screenshots`} onKeyDown={(event) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-        event.preventDefault()
-        changeScreenshot(event.key === 'ArrowRight' ? 1 : -1)
-      }} onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close() }}>
+      <dialog
+        data-lenis-prevent
+        className="project-viewer"
+        ref={dialogRef}
+        aria-label={`${project.name} website screenshots`}
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          changeScreenshot(event.key === 'ArrowRight' ? 1 : -1)
+        }}
+        onClick={(event) => { if (event.target === event.currentTarget) dialogRef.current?.close() }}
+      >
         <div className="project-viewer__bar">
           <span aria-live="polite">{activeScreenshot.title}</span>
           <button type="button" aria-label="Close screenshot" onClick={() => dialogRef.current?.close()}><X size={22} /></button>

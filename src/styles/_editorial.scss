@@ -10,17 +10,11 @@
   small { display: block; margin-top: 16px; font-size: 0.85rem; }
 }
 
-.industry-hero__photo,
 .contact-page__photo {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: contain;
   background: $cream;
-}
-
-.industry-hero__photo {
-  aspect-ratio: 16 / 6;
-  margin-top: 56px;
 }
 
 .contact-page .contact-page__grid {
@@ -39,11 +33,6 @@
 }
 
 @media (max-width: 800px) {
-  .industry-hero__photo {
-    aspect-ratio: 4 / 3;
-    margin-top: 36px;
-  }
-
   .contact-page .contact-form-panel {
     grid-column: auto;
     grid-row: auto;
