@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { blogPosts } from '../src/data/blogPosts.ts'
 import { staticPageMetadata } from '../src/data/pageMetadata.ts'
 import { projects } from '../src/data/projects.ts'
+import { retiredPaths } from '../src/data/retiredPaths.ts'
 import { getProjectMetadata } from '../src/utils/projectMetadata.ts'
 import { pageTitle } from '../src/utils/pageTitle.ts'
 import { render } from '../dist-server/entry-server.js'
@@ -100,17 +101,35 @@ function renderRouteHtml(route, options = {}) {
     .replace('</head>', `    ${metadata.join('\n    ')}\n  </head>`)
 }
 
-for (const route of routeMetadata) {
-  const html = renderRouteHtml(route)
+// GitHub Pages cannot send a 301; search engines treat an instant meta refresh as a permanent redirect.
+function renderRedirectHtml(targetPath) {
+  const targetUrl = getCanonicalUrl(targetPath)
 
-  if (route.path === '/') {
-    await writeFile(join(outputDirectory, 'index.html'), html)
-    continue
-  }
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page moved</title>
+    <meta http-equiv="refresh" content="0; url=${targetUrl}" />
+    <link rel="canonical" href="${targetUrl}" />
+  </head>
+  <body><a href="${targetUrl}">This page has moved</a></body>
+</html>
+`
+}
 
-  const routeDirectory = join(outputDirectory, route.path.slice(1))
+async function writeRoutePage(path, html) {
+  const routeDirectory = join(outputDirectory, path)
   await mkdir(routeDirectory, { recursive: true })
   await writeFile(join(routeDirectory, 'index.html'), html)
+}
+
+for (const route of routeMetadata) {
+  await writeRoutePage(route.path, renderRouteHtml(route))
+}
+
+for (const path of retiredPaths) {
+  await writeRoutePage(path, renderRedirectHtml('/services'))
 }
 
 const notFoundRoute = {
