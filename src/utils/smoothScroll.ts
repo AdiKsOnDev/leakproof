@@ -35,14 +35,19 @@ export function scrollToY(top: number, immediate = false) {
   window.scrollTo({ top, behavior: immediate ? 'instant' : 'smooth' })
 }
 
-/** Stops page scrolling (under an open menu or the intro) and returns the function that restores it */
+/**
+ * Stops page scrolling (under an open menu or the intro) and returns the function that restores it.
+ * Locks `html`, not `body`: Lenis clips `html` while stopped, so a hidden `body` would become its
+ * own scroll container and carry the sticky header off screen.
+ */
 export function lockScroll() {
-  const previousOverflow = document.body.style.overflow
-  document.body.style.overflow = 'hidden'
+  const { style } = document.documentElement
+  const previousOverflow = style.overflow
+  style.overflow = 'hidden'
   lenis?.stop()
 
   return () => {
-    document.body.style.overflow = previousOverflow
+    style.overflow = previousOverflow
     lenis?.start()
   }
 }

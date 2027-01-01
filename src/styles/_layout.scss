@@ -14,7 +14,7 @@
   transition: background-color 180ms ease, box-shadow 180ms ease, backdrop-filter 180ms ease, translate 480ms $ease-out;
 }
 
-.site-header--away:not(:focus-within) { translate: 0 -100%; }
+.site-header--away:not(:has(:focus-visible)) { translate: 0 -100%; }
 
 .site-header--scrolled,
 .site-header--menu-open {
